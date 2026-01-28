@@ -4,12 +4,14 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { AlertCircle, Wind, Droplets, Gauge } from 'lucide-react';
 import { trpc } from '@/lib/trpc';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 /**
  * Main Dashboard Component
  * Fetches real AQI data from backend APIs
  */
 export default function Dashboard() {
+  const { t } = useLanguage();
   const [selectedCity, setSelectedCity] = useState('Kathmandu');
   const [expandedHealthTips, setExpandedHealthTips] = useState(false);
   const [expandedCommunityReports, setExpandedCommunityReports] = useState(false);
@@ -48,20 +50,20 @@ export default function Dashboard() {
   };
 
   const getAQILevel = (aqi: number) => {
-    if (aqi <= 50) return 'Good';
-    if (aqi <= 100) return 'Moderate';
-    if (aqi <= 150) return 'Unhealthy for Sensitive Groups';
-    if (aqi <= 200) return 'Unhealthy';
-    if (aqi <= 300) return 'Very Unhealthy';
-    return 'Hazardous';
+    if (aqi <= 50) return t('aqi.good');
+    if (aqi <= 100) return t('aqi.moderate');
+    if (aqi <= 150) return t('aqi.unhealthySensitive');
+    if (aqi <= 200) return t('aqi.unhealthy');
+    if (aqi <= 300) return t('aqi.veryUnhealthy');
+    return t('aqi.hazardous');
   };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100 p-6">
       {/* Header */}
       <div className="max-w-7xl mx-auto mb-8">
-        <h1 className="text-3xl font-bold text-slate-900">Air Quality Dashboard</h1>
-        <p className="text-slate-600 mt-2">Real-time monitoring and health insights</p>
+        <h1 className="text-3xl font-bold text-slate-900">{t('dashboard.title')}</h1>
+        <p className="text-slate-600 mt-2">{t('dashboard.subtitle')}</p>
       </div>
 
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -71,8 +73,8 @@ export default function Dashboard() {
             <CardHeader>
               <div className="flex justify-between items-center">
                 <div>
-                  <CardTitle>Current Air Quality</CardTitle>
-                  <CardDescription>Real-time AQI Index</CardDescription>
+                  <CardTitle>{t('dashboard.currentAirQuality')}</CardTitle>
+                  <CardDescription>{t('dashboard.realtimeAQI')}</CardDescription>
                 </div>
                 <Select value={selectedCity} onValueChange={setSelectedCity}>
                   <SelectTrigger className="w-40">
@@ -91,7 +93,7 @@ export default function Dashboard() {
                 <div className="flex items-center justify-center py-8">
                   <div className="text-center">
                     <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-3"></div>
-                    <p className="text-slate-600">Loading air quality data...</p>
+                    <p className="text-slate-600">{t('dashboard.loading')}</p>
                   </div>
                 </div>
               ) : (
@@ -128,21 +130,21 @@ export default function Dashboard() {
                     <AlertCircle className="w-5 h-5 text-orange-500" />
                   </div>
                   <div className="text-2xl font-bold">{currentAQIData?.temperature ? `${currentAQIData.temperature.toFixed(1)}°C` : '--°C'}</div>
-                  <div className="text-xs text-slate-600">Temperature</div>
+                  <div className="text-xs text-slate-600">{t('weather.temperature')}</div>
                 </div>
                 <div className="text-center">
                   <div className="flex justify-center mb-2">
                     <Droplets className="w-5 h-5 text-blue-500" />
                   </div>
                   <div className="text-2xl font-bold">{currentAQIData?.humidity ? `${currentAQIData.humidity}%` : '--%'}</div>
-                  <div className="text-xs text-slate-600">Humidity</div>
+                  <div className="text-xs text-slate-600">{t('weather.humidity')}</div>
                 </div>
                 <div className="text-center">
                   <div className="flex justify-center mb-2">
                     <Wind className="w-5 h-5 text-slate-500" />
                   </div>
                   <div className="text-2xl font-bold">{currentAQIData?.windSpeed ? `${currentAQIData.windSpeed.toFixed(1)} m/s` : '-- m/s'}</div>
-                  <div className="text-xs text-slate-600">Wind Speed</div>
+                  <div className="text-xs text-slate-600">{t('weather.windSpeed')}</div>
                 </div>
               </div>
             </CardContent>
@@ -154,7 +156,7 @@ export default function Dashboard() {
           {/* Health Recommendations */}
           <Card className="border-0 shadow-lg">
             <CardHeader>
-              <CardTitle className="text-lg">Health Tips</CardTitle>
+              <CardTitle className="text-lg">{t('dashboard.healthTips')}</CardTitle>
             </CardHeader>
             {expandedHealthTips && (
               <CardContent className="space-y-3">
@@ -175,8 +177,8 @@ export default function Dashboard() {
             )}
             {!expandedHealthTips && (
               <CardContent>
-                <p className="text-sm text-slate-600 mb-3">Get personalized health advice based on current air quality</p>
-                <Button className="w-full" onClick={() => setExpandedHealthTips(true)}>Learn More</Button>
+                <p className="text-sm text-slate-600 mb-3">{t('dashboard.healthAdvice')}</p>
+                <Button className="w-full" onClick={() => setExpandedHealthTips(true)}>{t('dashboard.learnMore')}</Button>
               </CardContent>
             )}
           </Card>
@@ -184,20 +186,20 @@ export default function Dashboard() {
           {/* Quick Stats */}
           <Card className="border-0 shadow-lg">
             <CardHeader>
-              <CardTitle className="text-lg">Quick Stats</CardTitle>
+              <CardTitle className="text-lg">{t('dashboard.quickStats')}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
               <div className="flex justify-between text-sm">
-                <span className="text-slate-600">Monitored Cities</span>
+                <span className="text-slate-600">{t('dashboard.monitoredCities')}</span>
                 <span className="font-bold">5</span>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="text-slate-600">Model Accuracy</span>
+                <span className="text-slate-600">{t('dashboard.modelAccuracy')}</span>
                 <span className="font-bold">78.6%</span>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="text-slate-600">Last Updated</span>
-                <span className="font-bold">Just now</span>
+                <span className="text-slate-600">{t('dashboard.lastUpdated')}</span>
+                <span className="font-bold">{t('dashboard.justNow')}</span>
               </div>
             </CardContent>
           </Card>
@@ -209,8 +211,8 @@ export default function Dashboard() {
         {/* Prediction Card */}
         <Card className="border-0 shadow-lg">
           <CardHeader>
-            <CardTitle>24-Hour Prediction</CardTitle>
-            <CardDescription>ML-powered AQI forecast</CardDescription>
+            <CardTitle>{t('dashboard.prediction24h')}</CardTitle>
+            <CardDescription>{t('dashboard.mlForecast')}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-3">
@@ -237,7 +239,7 @@ export default function Dashboard() {
         {/* Community Reports */}
         <Card className="border-0 shadow-lg">
           <CardHeader>
-            <CardTitle>Community Reports</CardTitle>
+            <CardTitle>{t('dashboard.communityReports')}</CardTitle>
           </CardHeader>
           {expandedCommunityReports && (
             <CardContent>
@@ -263,8 +265,8 @@ export default function Dashboard() {
           )}
           {!expandedCommunityReports && (
             <CardContent>
-              <p className="text-sm text-slate-600 mb-3">Latest pollution reports from the community</p>
-              <Button className="w-full" onClick={() => setExpandedCommunityReports(true)}>View All Reports</Button>
+              <p className="text-sm text-slate-600 mb-3">{t('dashboard.latestPollution')}</p>
+              <Button className="w-full" onClick={() => setExpandedCommunityReports(true)}>{t('dashboard.viewAllReports')}</Button>
             </CardContent>
           )}
         </Card>

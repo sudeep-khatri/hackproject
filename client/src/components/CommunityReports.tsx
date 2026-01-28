@@ -21,6 +21,7 @@ export default function CommunityReports() {
   // Form state
   const [formData, setFormData] = useState({
     city: 'Kathmandu',
+    roadAddress: '',
     latitude: 27.7172,
     longitude: 85.324,
     description: '',
@@ -45,6 +46,7 @@ export default function CommunityReports() {
       setShowForm(false);
       setFormData({
         city: 'Kathmandu',
+        roadAddress: '',
         latitude: 27.7172,
         longitude: 85.324,
         description: '',
@@ -185,6 +187,15 @@ export default function CommunityReports() {
                 value={formData.city}
                 onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                 placeholder="Kathmandu"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-2">Road Address</label>
+              <Input
+                value={formData.roadAddress}
+                onChange={(e) => setFormData({ ...formData, roadAddress: e.target.value })}
+                placeholder="e.g., Durbar Marg, Ring Road, etc."
               />
             </div>
 

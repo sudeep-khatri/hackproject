@@ -1,12 +1,30 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Bell, BellOff, Mail, Smartphone, Check } from 'lucide-react';
-import { trpc } from '@/lib/trpc';
+import { Bell, BellOff, Mail, Smartphone, Check, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
+
+interface Alert {
+  id: string;
+  city: string;
+  threshold: number;
+  notifyEmail: boolean;
+  notifyPush: boolean;
+  enabled: boolean;
+  createdAt: string;
+}
+
+interface AlertHistory {
+  id: string;
+  city: string;
+  aqiLevel: number;
+  message: string;
+  timestamp: string;
+  read: boolean;
+}
 
 /**
  * Real-Time Alerts System Component
@@ -17,48 +35,56 @@ export default function AlertsManager() {
   const [threshold, setThreshold] = useState(150);
   const [notifyEmail, setNotifyEmail] = useState(false);
   const [notifyPush, setNotifyPush] = useState(true);
+  const [alerts, setAlerts] = useState<Alert[]>([]);
+  const [history, setHistory] = useState<AlertHistory[]>([]);
 
-  const cities = ['Kathmandu', 'Pokhara', 'Lalitpur', 'Bhaktapur', 'Biratnagar'];
+  const cities = ['Kathmandu', 'Pokhara', 'Lalitpur', 'Bhaktapur', 'Biratnagar', 'Janakpur', 'Dharan', 'Itahari', 'Birgunj', 'Nepalgunj'];
 
-  // Fetch user's alerts
-  const { data: alerts, refetch } = trpc.alerts.list.useQuery();
+  // Load alerts from localStorage on mount
+  useEffect(() => {
+    const savedAlerts = localStorage.getItem('userAlerts');
+    const savedHistory = localStorage.getItem('alertHistory');
+    if (savedAlerts) {
+      setAlerts(JSON.parse(savedAlerts));
+    }
+    if (savedHistory) {
+      setHistory(JSON.parse(savedHistory));
+    }
+  }, []);
 
-  // Fetch recent alert history
-  const { data: history } = trpc.alerts.history.useQuery({ limit: 10 });
+  // Save alerts to localStorage whenever they change
+  useEffect(() => {
+    localStorage.setItem('userAlerts', JSON.stringify(alerts));
+  }, [alerts]);
 
-  // Create alert mutation
-  const createAlertMutation = trpc.alerts.create.useMutation({
-    onSuccess: () => {
-      toast.success('Alert configured successfully!');
-      refetch();
-    },
-    onError: (error) => {
-      toast.error(`Failed to create alert: ${error.message}`);
-    },
-  });
-
-  // Delete alert mutation
-  const deleteAlertMutation = trpc.alerts.delete.useMutation({
-    onSuccess: () => {
-      toast.success('Alert deleted');
-      refetch();
-    },
-  });
-
-  // Toggle alert mutation
-  const toggleAlertMutation = trpc.alerts.toggle.useMutation({
-    onSuccess: () => {
-      refetch();
-    },
-  });
+  useEffect(() => {
+    localStorage.setItem('alertHistory', JSON.stringify(history));
+  }, [history]);
 
   const handleCreateAlert = () => {
-    createAlertMutation.mutate({
+    const newAlert: Alert = {
+      id: Date.now().toString(),
       city: selectedCity,
-      aqiLevel: threshold,
-      message: `Alert when AQI exceeds ${threshold} in ${selectedCity}`,
-      notificationType: notifyEmail ? 'email' as const : 'browser' as const,
-    });
+      threshold,
+      notifyEmail,
+      notifyPush,
+      enabled: true,
+      createdAt: new Date().toISOString(),
+    };
+
+    setAlerts([...alerts, newAlert]);
+    toast.success('Alert configured successfully!');
+  };
+
+  const handleDeleteAlert = (id: string) => {
+    setAlerts(alerts.filter(a => a.id !== id));
+    toast.success('Alert deleted');
+  };
+
+  const handleToggleAlert = (id: string) => {
+    setAlerts(alerts.map(a => 
+      a.id === id ? { ...a, enabled: !a.enabled } : a
+    ));
   };
 
   const getThresholdLevel = (threshold: number) => {
@@ -143,10 +169,9 @@ export default function AlertsManager() {
 
           <Button
             onClick={handleCreateAlert}
-            disabled={createAlertMutation.isPending}
             className="w-full"
           >
-            {createAlertMutation.isPending ? 'Creating...' : 'Create Alert'}
+            Create Alert
           </Button>
         </CardContent>
       </Card>
@@ -158,13 +183,13 @@ export default function AlertsManager() {
           <CardDescription>Manage your active alert configurations</CardDescription>
         </CardHeader>
         <CardContent>
-          {!alerts || alerts.length === 0 ? (
+          {alerts.length === 0 ? (
             <div className="text-center py-8 text-gray-500">
               No alerts configured yet. Create one above!
             </div>
           ) : (
             <div className="space-y-3">
-              {alerts.map((alert: any) => {
+              {alerts.map((alert) => {
                 const info = getThresholdLevel(alert.threshold);
                 return (
                   <div
@@ -186,10 +211,14 @@ export default function AlertsManager() {
                         </div>
                         <div className="flex gap-2 mt-1">
                           {alert.notifyEmail && (
-                            <span className="text-xs bg-gray-100 px-2 py-1 rounded">Email</span>
+                            <span className="text-xs bg-blue-100 px-2 py-1 rounded flex items-center gap-1">
+                              <Mail className="w-3 h-3" /> Email
+                            </span>
                           )}
                           {alert.notifyPush && (
-                            <span className="text-xs bg-gray-100 px-2 py-1 rounded">Push</span>
+                            <span className="text-xs bg-green-100 px-2 py-1 rounded flex items-center gap-1">
+                              <Smartphone className="w-3 h-3" /> Push
+                            </span>
                           )}
                         </div>
                       </div>
@@ -197,14 +226,14 @@ export default function AlertsManager() {
                     <div className="flex items-center gap-2">
                       <Switch
                         checked={alert.enabled}
-                        onCheckedChange={() => toggleAlertMutation.mutate({ id: alert.id })}
+                        onCheckedChange={() => handleToggleAlert(alert.id)}
                       />
                       <Button
                         variant="outline"
                         size="sm"
-                        onClick={() => deleteAlertMutation.mutate({ id: alert.id })}
+                        onClick={() => handleDeleteAlert(alert.id)}
                       >
-                        Delete
+                        <Trash2 className="w-4 h-4" />
                       </Button>
                     </div>
                   </div>
@@ -222,13 +251,13 @@ export default function AlertsManager() {
           <CardDescription>Your notification history</CardDescription>
         </CardHeader>
         <CardContent>
-          {!history || history.length === 0 ? (
+          {history.length === 0 ? (
             <div className="text-center py-8 text-gray-500">
               No alerts triggered yet
             </div>
           ) : (
             <div className="space-y-2">
-              {history.map((item: any) => (
+              {history.map((item) => (
                 <div
                   key={item.id}
                   className="flex items-start gap-3 p-3 border rounded-lg hover:bg-gray-50"
@@ -240,7 +269,7 @@ export default function AlertsManager() {
                     <div className="flex items-center justify-between">
                       <div className="font-semibold">{item.city}</div>
                       <div className="text-xs text-gray-500">
-                        {new Date(item.createdAt).toLocaleString()}
+                        {new Date(item.timestamp).toLocaleString()}
                       </div>
                     </div>
                     <div className="text-sm text-gray-600 mt-1">{item.message}</div>

@@ -6,6 +6,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import Home from "./pages/Home";
+import Login from "./pages/Login";
 import Dashboard from "./components/Dashboard";
 import HealthAdvice from "./components/HealthAdvice";
 import CarbonFootprint from "./pages/CarbonFootprint";
@@ -19,70 +20,96 @@ import SmartRecommendations from "./components/SmartRecommendations";
 import ExportShare from "./components/ExportShare";
 import Features from "./pages/Features";
 import DashboardLayout from "./components/DashboardLayout";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function Router() {
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/login"} component={Login} />
       <Route path={"/features"}>
-        <DashboardLayout>
-          <Features />
-        </DashboardLayout>
+        <ProtectedRoute>
+          <DashboardLayout>
+            <Features />
+          </DashboardLayout>
+        </ProtectedRoute>
       </Route>
       <Route path={"/dashboard"}>
-        <DashboardLayout>
-          <Dashboard />
-        </DashboardLayout>
+        <ProtectedRoute>
+          <DashboardLayout>
+            <Dashboard />
+          </DashboardLayout>
+        </ProtectedRoute>
       </Route>
       <Route path={"/health-advice"}>
-        <DashboardLayout>
-          <HealthAdvice />
-        </DashboardLayout>
+        <ProtectedRoute>
+          <DashboardLayout>
+            <HealthAdvice />
+          </DashboardLayout>
+        </ProtectedRoute>
       </Route>
       <Route path={"/carbon-footprint"}>
-        <DashboardLayout>
-          <CarbonFootprint />
-        </DashboardLayout>
+        <ProtectedRoute>
+          <DashboardLayout>
+            <CarbonFootprint />
+          </DashboardLayout>
+        </ProtectedRoute>
       </Route>
       <Route path={"/reports"}>
-        <DashboardLayout>
-          <CommunityReports />
-        </DashboardLayout>
+        <ProtectedRoute>
+          <DashboardLayout>
+            <CommunityReports />
+          </DashboardLayout>
+        </ProtectedRoute>
       </Route>
       <Route path={"/trends"}>
-        <DashboardLayout>
-          <HistoricalTrends />
-        </DashboardLayout>
+        <ProtectedRoute>
+          <DashboardLayout>
+            <HistoricalTrends />
+          </DashboardLayout>
+        </ProtectedRoute>
       </Route>
       <Route path={"/comparison"}>
-        <DashboardLayout>
-          <CityComparison />
-        </DashboardLayout>
+        <ProtectedRoute>
+          <DashboardLayout>
+            <CityComparison />
+          </DashboardLayout>
+        </ProtectedRoute>
       </Route>
       <Route path={"/map"}>
-        <DashboardLayout>
-          <AQIMap />
-        </DashboardLayout>
+        <ProtectedRoute>
+          <DashboardLayout>
+            <AQIMap />
+          </DashboardLayout>
+        </ProtectedRoute>
       </Route>
       <Route path={"/alerts"}>
-        <DashboardLayout>
-          <AlertsManager />
-        </DashboardLayout>
+        <ProtectedRoute>
+          <DashboardLayout>
+            <AlertsManager />
+          </DashboardLayout>
+        </ProtectedRoute>
       </Route>
       <Route path={"/personal-score"}>
-        <DashboardLayout>
-          <PersonalScore />
-        </DashboardLayout>
+        <ProtectedRoute>
+          <DashboardLayout>
+            <PersonalScore />
+          </DashboardLayout>
+        </ProtectedRoute>
       </Route>
       <Route path={"/recommendations"}>
-        <DashboardLayout>
-          <SmartRecommendations />
-        </DashboardLayout>
+        <ProtectedRoute>
+          <DashboardLayout>
+            <SmartRecommendations />
+          </DashboardLayout>
+        </ProtectedRoute>
       </Route>
       <Route path={"/export"}>
-        <DashboardLayout>
-          <ExportShare />
-        </DashboardLayout>
+        <ProtectedRoute>
+          <DashboardLayout>
+            <ExportShare />
+          </DashboardLayout>
+        </ProtectedRoute>
       </Route>
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
