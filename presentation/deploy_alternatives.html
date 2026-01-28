@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Platform Deployment Options</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px;
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 28px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 20px;
+        }
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .platform-card {
+            background: white;
+            padding: 12px;
+            border-top: 4px solid #3b82f6;
+            display: flex;
+            flex-direction: column;
+        }
+        .platform-card.railway { border-top-color: #10b981; }
+        .platform-card.vercel { border-top-color: #8b5cf6; }
+        .platform-card.aws { border-top-color: #f59e0b; }
+        .platform-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .platform-icon {
+            font-size: 18px;
+        }
+        .platform-section {
+            margin-bottom: 8px;
+        }
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #6b7280;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .features-list, .pros-list, .cons-list {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .feature-item, .pro-item, .con-item {
+            font-size: 10px;
+            color: #6b7280;
+            line-height: 1.3;
+            display: flex;
+            gap: 4px;
+        }
+        .bullet {
+            flex-shrink: 0;
+            font-weight: 700;
+            color: #9ca3af;
+        }
+        .pro-item .bullet { color: #10b981; }
+        .con-item .bullet { color: #ef4444; }
+        .best-for {
+            background: rgba(59, 130, 246, 0.05);
+            padding: 6px;
+            border-top: 1px solid #3b82f6;
+            font-size: 10px;
+            color: #1f2937;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        .platform-card.railway .best-for { background: rgba(16, 185, 129, 0.05); border-top-color: #10b981; }
+        .platform-card.vercel .best-for { background: rgba(139, 92, 246, 0.05); border-top-color: #8b5cf6; }
+        .platform-card.aws .best-for { background: rgba(245, 158, 11, 0.05); border-top-color: #f59e0b; }
+        .comparison-section {
+            background: rgba(59, 130, 246, 0.08);
+            padding: 12px;
+            border-top: 4px solid #3b82f6;
+        }
+        .comparison-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr repeat(4, 1fr);
+            gap: 8px;
+            font-size: 10px;
+        }
+        .comparison-header {
+            font-weight: 700;
+            color: #1f2937;
+            padding: 6px;
+            background: rgba(59, 130, 246, 0.1);
+            border-top: 1px solid #3b82f6;
+        }
+        .comparison-cell {
+            padding: 6px;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+            color: #6b7280;
+            line-height: 1.3;
+        }
+        .comparison-cell.render { background: rgba(59, 130, 246, 0.03); }
+        .comparison-cell.railway { background: rgba(16, 185, 129, 0.03); }
+        .comparison-cell.vercel { background: rgba(139, 92, 246, 0.03); }
+        .comparison-cell.aws { background: rgba(245, 158, 11, 0.03); }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">Multi-Platform Deployment Options</div>
+
+            <!-- Four-Column Platform Comparison -->
+            <div class="platforms-grid">
+                <!-- Render.com -->
+                <div class="platform-card">
+                    <div class="platform-name">
+                        <span class="platform-icon">🎨</span>
+                        <span>Render.com</span>
+                    </div>
+
+                    <div class="platform-section">
+                        <div class="section-label">Key Features</div>
+                        <div class="features-list">
+                            <div class="feature-item"><span class="bullet">•</span><span>GitHub auto-deploy</span></div>
+                            <div class="feature-item"><span class="bullet">•</span><span>Free tier available</span></div>
+                            <div class="feature-item"><span class="bullet">•</span><span>Simple setup</span></div>
+                        </div>
+                    </div>
+
+                    <div class="platform-section">
+                        <div class="section-label">Pros</div>
+                        <div class="pros-list">
+                            <div class="pro-item"><span class="bullet">✓</span><span>Beginner-friendly</span></div>
+                            <div class="pro-item"><span class="bullet">✓</span><span>Good documentation</span></div>
+                            <div class="pro-item"><span class="bullet">✓</span><span>No credit card for free</span></div>
+                        </div>
+                    </div>
+
+                    <div class="platform-section">
+                        <div class="section-label">Cons</div>
+                        <div class="cons-list">
+                            <div class="con-item"><span class="bullet">✗</span><span>Spins down free tier</span></div>
+                            <div class="con-item"><span class="bullet">✗</span><span>Limited scaling</span></div>
+                        </div>
+                    </div>
+
+                    <div class="best-for">Best for: Beginners and hobby projects</div>
+                </div>
+
+                <!-- Railway -->
+                <div class="platform-card railway">
+                    <div class="platform-name">
+                        <span class="platform-icon">🚂</span>
+                        <span>Railway</span>
+                    </div>
+
+                    <div class="platform-section">
+                        <div class="section-label">Key Features</div>
+                        <div class="features-list">
+                            <div class="feature-item"><span class="bullet">•</span><span>GitHub integration</span></div>
+                            <div class="feature-item"><span class="bullet">•</span><span>Pay-as-you-go</span></div>
+                            <div class="feature-item"><span class="bullet">•</span><span>Flexible pricing</span></div>
+                        </div>
+                    </div>
+
+                    <div class="platform-section">
+                        <div class="section-label">Pros</div>
+                        <div class="pros-list">
+                            <div class="pro-item"><span class="bullet">✓</span><span>Developer-friendly</span></div>
+                            <div class="pro-item"><span class="bullet">✓</span><span>Good for startups</span></div>
+                            <div class="pro-item"><span class="bullet">✓</span><span>Affordable scaling</span></div>
+                        </div>
+                    </div>
+
+                    <div class="platform-section">
+                        <div class="section-label">Cons</div>
+                        <div class="cons-list">
+                            <div class="con-item"><span class="bullet">✗</span><span>Limited free tier</span></div>
+                            <div class="con-item"><span class="bullet">✗</span><span>Smaller community</span></div>
+                        </div>
+                    </div>
+
+                    <div class="best-for">Best for: Startups and small teams</div>
+                </div>
+
+                <!-- Vercel -->
+                <div class="platform-card vercel">
+                    <div class="platform-name">
+                        <span class="platform-icon">⚡</span>
+                        <span>Vercel</span>
+                    </div>
+
+                    <div class="platform-section">
+                        <div class="section-label">Key Features</div>
+                        <div class="features-list">
+                            <div class="feature-item"><span class="bullet">•</span><span>Frontend optimized</span></div>
+                            <div class="feature-item"><span class="bullet">•</span><span>Edge functions</span></div>
+                            <div class="feature-item"><span class="bullet">•</span><span>Serverless API</span></div>
+                        </div>
+                    </div>
+
+                    <div class="platform-section">
+                        <div class="section-label">Pros</div>
+                        <div class="pros-list">
+                            <div class="pro-item"><span class="bullet">✓</span><span>Excellent for React</span></div>
+                            <div class="pro-item"><span class="bullet">✓</span><span>Great performance</span></div>
+                            <div class="pro-item"><span class="bullet">✓</span><span>Global CDN</span></div>
+                        </div>
+                    </div>
+
+                    <div class="platform-section">
+                        <div class="section-label">Cons</div>
+                        <div class="cons-list">
+                            <div class="con-item"><span class="bullet">✗</span><span>Backend-limited</span></div>
+                            <div class="con-item"><span class="bullet">✗</span><span>Vendor lock-in</span></div>
+                        </div>
+                    </div>
+
+                    <div class="best-for">Best for: Frontend-heavy apps</div>
+                </div>
+
+                <!-- AWS -->
+                <div class="platform-card aws">
+                    <div class="platform-name">
+                        <span class="platform-icon">☁️</span>
+                        <span>AWS</span>
+                    </div>
+
+                    <div class="platform-section">
+                        <div class="section-label">Key Features</div>
+                        <div class="features-list">
+                            <div class="feature-item"><span class="bullet">•</span><span>Full control</span></div>
+                            <div class="feature-item"><span class="bullet">•</span><span>Enterprise-grade</span></div>
+                            <div class="feature-item"><span class="bullet">•</span><span>Unlimited scaling</span></div>
+                        </div>
+                    </div>
+
+                    <div class="platform-section">
+                        <div class="section-label">Pros</div>
+                        <div class="pros-list">
+                            <div class="pro-item"><span class="bullet">✓</span><span>Highly scalable</span></div>
+                            <div class="pro-item"><span class="bullet">✓</span><span>Industry standard</span></div>
+                            <div class="pro-item"><span class="bullet">✓</span><span>Rich ecosystem</span></div>
+                        </div>
+                    </div>
+
+                    <div class="platform-section">
+                        <div class="section-label">Cons</div>
+                        <div class="cons-list">
+                            <div class="con-item"><span class="bullet">✗</span><span>Steep learning curve</span></div>
+                            <div class="con-item"><span class="bullet">✗</span><span>Complex pricing</span></div>
+                        </div>
+                    </div>
+
+                    <div class="best-for">Best for: Enterprise applications</div>
+                </div>
+            </div>
+
+            <!-- Quick Comparison Matrix -->
+            <div class="comparison-section">
+                <div class="comparison-title">📊 Quick Comparison Matrix</div>
+                <div class="comparison-grid">
+                    <div class="comparison-header">Criteria</div>
+                    <div class="comparison-header">Render</div>
+                    <div class="comparison-header">Railway</div>
+                    <div class="comparison-header">Vercel</div>
+                    <div class="comparison-header">AWS</div>
+
+                    <div class="comparison-header">Setup Time</div>
+                    <div class="comparison-cell render">5 minutes</div>
+                    <div class="comparison-cell railway">10 minutes</div>
+                    <div class="comparison-cell vercel">5 minutes</div>
+                    <div class="comparison-cell aws">1+ hour</div>
+
+                    <div class="comparison-header">Cost (Monthly)</div>
+                    <div class="comparison-cell render">$7-50</div>
+                    <div class="comparison-cell railway">$5-100</div>
+                    <div class="comparison-cell vercel">$20-200</div>
+                    <div class="comparison-cell aws">$50-500+</div>
+
+                    <div class="comparison-header">Scalability</div>
+                    <div class="comparison-cell render">Good</div>
+                    <div class="comparison-cell railway">Very Good</div>
+                    <div class="comparison-cell vercel">Excellent</div>
+                    <div class="comparison-cell aws">Unlimited</div>
+
+                    <div class="comparison-header">Learning Curve</div>
+                    <div class="comparison-cell render">Easy</div>
+                    <div class="comparison-cell railway">Easy</div>
+                    <div class="comparison-cell vercel">Easy</div>
+                    <div class="comparison-cell aws">Hard</div>
+
+                    <div class="comparison-header">Best For</div>
+                    <div class="comparison-cell render">Beginners</div>
+                    <div class="comparison-cell railway">Startups</div>
+                    <div class="comparison-cell vercel">Frontend</div>
+                    <div class="comparison-cell aws">Enterprise</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

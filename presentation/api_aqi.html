@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Quality Data Endpoints</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px;
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 40px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 12px;
+        }
+        .endpoints-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .endpoint-card {
+            background: white;
+            padding: 16px;
+            border-top: 4px solid #3b82f6;
+        }
+        .endpoint-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .method-badge {
+            background: #3b82f6;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: 700;
+            min-width: 40px;
+            text-align: center;
+        }
+        .endpoint-path {
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        .endpoint-description {
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .endpoint-features {
+            font-size: 12px;
+            color: #4b5563;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+        }
+        .feature-bullet {
+            color: #3b82f6;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .caching-section {
+            background: rgba(59, 130, 246, 0.08);
+            padding: 16px;
+            border-left: 4px solid #3b82f6;
+            margin-bottom: 16px;
+        }
+        .caching-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+        .caching-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+        }
+        .cache-item {
+            background: white;
+            padding: 10px;
+            border-left: 3px solid #3b82f6;
+        }
+        .cache-label {
+            font-size: 11px;
+            color: #6b7280;
+            margin-bottom: 4px;
+        }
+        .cache-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        .performance-note {
+            background: rgba(16, 185, 129, 0.08);
+            padding: 12px;
+            border-left: 3px solid #10b981;
+            font-size: 13px;
+            color: #4b5563;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">Air Quality Data Endpoints</div>
+            
+            <div class="endpoints-grid">
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <div class="method-badge">GET</div>
+                        <div class="endpoint-path">/aqi/current</div>
+                    </div>
+                    <div class="endpoint-description">Get current AQI for a specific city with real-time pollutant data</div>
+                    <div class="endpoint-features">
+                        <div class="feature-item">
+                            <span class="feature-bullet">•</span>
+                            <span>Query: city (required), lat/lon (optional)</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-bullet">•</span>
+                            <span>Returns: AQI, pollutants, weather, timestamp</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <div class="method-badge">GET</div>
+                        <div class="endpoint-path">/aqi/history</div>
+                    </div>
+                    <div class="endpoint-description">Retrieve historical AQI data for trend analysis</div>
+                    <div class="endpoint-features">
+                        <div class="feature-item">
+                            <span class="feature-bullet">•</span>
+                            <span>Query: city, days (1-30), interval (hourly/daily)</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-bullet">•</span>
+                            <span>Returns: Time-series AQI data with timestamps</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <div class="method-badge">GET</div>
+                        <div class="endpoint-path">/aqi/predict</div>
+                    </div>
+                    <div class="endpoint-description">Get 24-hour AQI forecast using ML model</div>
+                    <div class="endpoint-features">
+                        <div class="feature-item">
+                            <span class="feature-bullet">•</span>
+                            <span>Query: city, confidence_level (60-95%)</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-bullet">•</span>
+                            <span>Returns: Hourly predictions with confidence intervals</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <div class="method-badge">GET</div>
+                        <div class="endpoint-path">/aqi/cities</div>
+                    </div>
+                    <div class="endpoint-description">List all supported Nepal cities with metadata</div>
+                    <div class="endpoint-features">
+                        <div class="feature-item">
+                            <span class="feature-bullet">•</span>
+                            <span>No parameters required</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-bullet">•</span>
+                            <span>Returns: 10+ cities with coordinates and data availability</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <div class="method-badge">GET</div>
+                        <div class="endpoint-path">/aqi/compare</div>
+                    </div>
+                    <div class="endpoint-description">Compare AQI across multiple cities simultaneously</div>
+                    <div class="endpoint-features">
+                        <div class="feature-item">
+                            <span class="feature-bullet">•</span>
+                            <span>Query: cities (comma-separated list)</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-bullet">•</span>
+                            <span>Returns: Current AQI for all requested cities</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="caching-section">
+                <div class="caching-title">⚡ Smart Caching Strategy</div>
+                <div class="caching-grid">
+                    <div class="cache-item">
+                        <div class="cache-label">Current AQI Cache</div>
+                        <div class="cache-value">30 minutes</div>
+                    </div>
+                    <div class="cache-item">
+                        <div class="cache-label">Historical Data Cache</div>
+                        <div class="cache-value">24 hours</div>
+                    </div>
+                    <div class="cache-item">
+                        <div class="cache-label">Predictions Cache</div>
+                        <div class="cache-value">1 hour</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="performance-note">
+                ✓ All endpoints support CORS and return JSON. Average response time: &lt;500ms. Automatic fallback to secondary API sources on primary failure. Rate limiting: 100 requests/minute per IP.
+            </div>
+        </div>
+    </div>
+</body>
+</html>

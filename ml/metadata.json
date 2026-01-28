@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "created_at": "2026-01-27T17:30:53.276262",
+  "model_type": "RandomForestRegressor",
+  "n_estimators": 100,
+  "features": [
+    "hour",
+    "day_of_week",
+    "month",
+    "temperature",
+    "humidity",
+    "wind_speed",
+    "pressure",
+    "aqi_lag_1",
+    "aqi_lag_6",
+    "aqi_lag_24"
+  ],
+  "metrics": {
+    "train_rmse": 8.288449478634234,
+    "test_rmse": 18.497992991490737,
+    "train_r2": 0.9497191841159334,
+    "test_r2": 0.7740467193421771,
+    "feature_importance": {
+      "hour": 0.09687395693427274,
+      "day_of_week": 0.01300652053597663,
+      "month": 0.006819812964635208,
+      "temperature": 0.06439150997546625,
+      "humidity": 0.020960438496391027,
+      "wind_speed": 0.0206885501261211,
+      "pressure": 0.021651290454912795,
+      "aqi_lag_1": 0.0349432907881311,
+      "aqi_lag_6": 0.6862117588525277,
+      "aqi_lag_24": 0.03445287087156548
+    }
+  }
+}

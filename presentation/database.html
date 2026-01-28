@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Schema</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px;
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 24px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 24px;
+        }
+        .tables-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .table-group {
+            background: white;
+            border-top: 4px solid #3b82f6;
+        }
+        .table-group.auth { border-top-color: #10b981; }
+        .table-group.aqi { border-top-color: #8b5cf6; }
+        .table-group.community { border-top-color: #f59e0b; }
+        .group-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            padding: 8px;
+            background: #3b82f6;
+        }
+        .table-group.auth .group-title { background: #10b981; }
+        .table-group.aqi .group-title { background: #8b5cf6; }
+        .table-group.community .group-title { background: #f59e0b; }
+        .tables-list {
+            padding: 8px;
+        }
+        .table-item {
+            margin-bottom: 10px;
+        }
+        .table-item:last-child { margin-bottom: 0; }
+        .table-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .table-icon { font-size: 16px; }
+        .table-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-bottom: 6px;
+        }
+        .field {
+            font-size: 12px;
+            color: #6b7280;
+            padding-left: 8px;
+            border-left: 2px solid #e5e7eb;
+        }
+        .field-key { color: #1f2937; font-weight: 600; }
+        .field-type { color: #9ca3af; font-size: 11px; }
+        .table-purpose {
+            font-size: 12px;
+            color: #4b5563;
+            line-height: 1.2;
+            padding: 6px;
+            background: rgba(59, 130, 246, 0.05);
+            border-left: 2px solid #3b82f6;
+        }
+        .table-group.auth .table-purpose {
+            background: rgba(16, 185, 129, 0.05);
+            border-left-color: #10b981;
+        }
+        .table-group.aqi .table-purpose {
+            background: rgba(139, 92, 246, 0.05);
+            border-left-color: #8b5cf6;
+        }
+        .table-group.community .table-purpose {
+            background: rgba(245, 158, 11, 0.05);
+            border-left-color: #f59e0b;
+        }
+        .indexing-section {
+            background: rgba(59, 130, 246, 0.08);
+            padding: 8px;
+            border-left: 4px solid #3b82f6;
+        }
+        .indexing-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+        .index-list {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+        .index-item {
+            background: white;
+            padding: 8px;
+            border-top: 1px solid #3b82f6;
+            flex: 1 1 0;
+        }
+        .index-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 6px;
+        }
+        .index-fields {
+            font-size: 12px;
+            color: #6b7280;
+            line-height: 1.1;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">Comprehensive Data Schema</div>
+            
+            <div class="tables-grid">
+                <!-- Auth & User Management -->
+                <div class="table-group auth">
+                    <div class="group-title">👤 User & Auth</div>
+                    <div class="tables-list">
+                        <div class="table-item">
+                            <div class="table-name">
+                                <span class="table-icon">🔐</span>
+                                <span>users</span>
+                            </div>
+                            <div class="table-fields">
+                                <div class="field"><span class="field-key">id</span> <span class="field-type">INT PK</span></div>
+                                <div class="field"><span class="field-key">openId</span> <span class="field-type">VARCHAR UNIQUE</span></div>
+                                <div class="field"><span class="field-key">email</span> <span class="field-type">VARCHAR</span></div>
+                                <div class="field"><span class="field-key">role</span> <span class="field-type">ENUM</span></div>
+                                <div class="field"><span class="field-key">createdAt</span> <span class="field-type">TIMESTAMP</span></div>
+                            </div>
+                            <div class="table-purpose">Core user authentication & profile data</div>
+                        </div>
+                        
+                        <div class="table-item">
+                            <div class="table-name">
+                                <span class="table-icon">❤️</span>
+                                <span>health_profiles</span>
+                            </div>
+                            <div class="table-fields">
+                                <div class="field"><span class="field-key">id</span> <span class="field-type">INT PK</span></div>
+                                <div class="field"><span class="field-key">userId</span> <span class="field-type">INT FK</span></div>
+                                <div class="field"><span class="field-key">age</span> <span class="field-type">INT</span></div>
+                                <div class="field"><span class="field-key">conditions</span> <span class="field-type">JSON</span></div>
+                            </div>
+                            <div class="table-purpose">User health data for recommendations</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- AQI Data -->
+                <div class="table-group aqi">
+                    <div class="group-title">📊 AQI Data</div>
+                    <div class="tables-list">
+                        <div class="table-item">
+                            <div class="table-name">
+                                <span class="table-icon">📈</span>
+                                <span>aqi_readings</span>
+                            </div>
+                            <div class="table-fields">
+                                <div class="field"><span class="field-key">id</span> <span class="field-type">INT PK</span></div>
+                                <div class="field"><span class="field-key">city</span> <span class="field-type">VARCHAR</span></div>
+                                <div class="field"><span class="field-key">aqi</span> <span class="field-type">INT</span></div>
+                                <div class="field"><span class="field-key">pollutants</span> <span class="field-type">JSON</span></div>
+                                <div class="field"><span class="field-key">timestamp</span> <span class="field-type">TIMESTAMP</span></div>
+                            </div>
+                            <div class="table-purpose">Real-time air quality measurements</div>
+                        </div>
+                        
+                        <div class="table-item">
+                            <div class="table-name">
+                                <span class="table-icon">🤖</span>
+                                <span>aqi_predictions</span>
+                            </div>
+                            <div class="table-fields">
+                                <div class="field"><span class="field-key">id</span> <span class="field-type">INT PK</span></div>
+                                <div class="field"><span class="field-key">city</span> <span class="field-type">VARCHAR</span></div>
+                                <div class="field"><span class="field-key">predictedAqi</span> <span class="field-type">INT</span></div>
+                                <div class="field"><span class="field-key">confidence</span> <span class="field-type">FLOAT</span></div>
+                                <div class="field"><span class="field-key">forecastHour</span> <span class="field-type">DATETIME</span></div>
+                            </div>
+                            <div class="table-purpose">ML-predicted AQI for next 24h</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Community & Alerts -->
+                <div class="table-group community">
+                    <div class="group-title">👥 Community & Alerts</div>
+                    <div class="tables-list">
+                        <div class="table-item">
+                            <div class="table-name">
+                                <span class="table-icon">📍</span>
+                                <span>community_reports</span>
+                            </div>
+                            <div class="table-fields">
+                                <div class="field"><span class="field-key">id</span> <span class="field-type">INT PK</span></div>
+                                <div class="field"><span class="field-key">userId</span> <span class="field-type">INT FK</span></div>
+                                <div class="field"><span class="field-key">latitude</span> <span class="field-type">DECIMAL</span></div>
+                                <div class="field"><span class="field-key">severity</span> <span class="field-type">INT 1-5</span></div>
+                                <div class="field"><span class="field-key">upvotes</span> <span class="field-type">INT</span></div>
+                            </div>
+                            <div class="table-purpose">User-submitted pollution incidents</div>
+                        </div>
+                        
+                        <div class="table-item">
+                            <div class="table-name">
+                                <span class="table-icon">🔔</span>
+                                <span>alert_history</span>
+                            </div>
+                            <div class="table-fields">
+                                <div class="field"><span class="field-key">id</span> <span class="field-type">INT PK</span></div>
+                                <div class="field"><span class="field-key">userId</span> <span class="field-type">INT FK</span></div>
+                                <div class="field"><span class="field-key">type</span> <span class="field-type">VARCHAR</span></div>
+                                <div class="field"><span class="field-key">aqi</span> <span class="field-type">INT</span></div>
+                                <div class="field"><span class="field-key">sentAt</span> <span class="field-type">TIMESTAMP</span></div>
+                            </div>
+                            <div class="table-purpose">Notification & alert tracking</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="indexing-section">
+                <div class="indexing-title">🔍 Indexing Strategy for Performance</div>
+                <div class="index-list">
+                    <div class="index-item">
+                        <div class="index-name">Primary Indexes</div>
+                        <div class="index-fields">city (aqi_readings), timestamp (aqi_readings), userId (all tables)</div>
+                    </div>
+                    <div class="index-item">
+                        <div class="index-name">Composite Indexes</div>
+                        <div class="index-fields">(city, timestamp), (userId, createdAt), (latitude, longitude)</div>
+                    </div>
+                    <div class="index-item">
+                        <div class="index-name">Query Optimization</div>
+                        <div class="index-fields">Sub-second response, 30-min AQI cache, Pagination (50/page)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

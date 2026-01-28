@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Technology Stack</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px;
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 40px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 30px;
+        }
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        .tech-column h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #3b82f6;
+            margin-bottom: 16px;
+        }
+        .tech-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .tech-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 15px;
+            color: #374151;
+        }
+        .tech-badge {
+            background: #3b82f6;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            margin-top: 2px;
+        }
+        .tech-name {
+            flex: 1;
+        }
+        .benefits-column h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #10b981;
+            margin-bottom: 16px;
+        }
+        .benefits-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .benefit-item {
+            background: rgba(16, 185, 129, 0.08);
+            padding: 12px;
+            border-left: 3px solid #10b981;
+        }
+        .benefit-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+        .benefit-text {
+            font-size: 13px;
+            color: #6b7280;
+            line-height: 1.4;
+        }
+        .responsive-section {
+            background: linear-gradient(135deg, #f0fdf4 0%, #f0f9ff 100%);
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .responsive-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 12px;
+        }
+        .device-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .device-item {
+            text-align: center;
+            padding: 12px;
+            background: white;
+            border-top: 3px solid #3b82f6;
+        }
+        .device-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        .device-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">Modern React-Based User Interface</div>
+            
+            <div class="main-grid">
+                <div class="tech-column">
+                    <h3>Core Technologies</h3>
+                    <div class="tech-list">
+                        <div class="tech-item">
+                            <div class="tech-name">React 19</div>
+                            <div class="tech-badge">UI Framework</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-name">TypeScript</div>
+                            <div class="tech-badge">Type Safety</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-name">Tailwind CSS 4</div>
+                            <div class="tech-badge">Styling</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-name">Recharts</div>
+                            <div class="tech-badge">Visualization</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-name">tRPC 11</div>
+                            <div class="tech-badge">API Client</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-name">Shadcn/ui</div>
+                            <div class="tech-badge">Components</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="benefits-column">
+                    <h3>Key Benefits</h3>
+                    <div class="benefits-list">
+                        <div class="benefit-item">
+                            <div class="benefit-title">✓ End-to-End Type Safety</div>
+                            <div class="benefit-text">TypeScript and tRPC eliminate runtime errors and provide IDE autocomplete.</div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-title">✓ Interactive Visualizations</div>
+                            <div class="benefit-text">Recharts enables rich, responsive data charts and graphs.</div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-title">✓ Consistent Design</div>
+                            <div class="benefit-text">Shadcn/ui components ensure professional, accessible UI.</div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-title">✓ Rapid Development</div>
+                            <div class="benefit-text">Tailwind CSS enables fast styling without custom CSS.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="responsive-section">
+                <div class="responsive-title">Fully Responsive Design</div>
+                <div class="device-grid">
+                    <div class="device-item">
+                        <div class="device-icon">💻</div>
+                        <div class="device-name">Desktop</div>
+                    </div>
+                    <div class="device-item">
+                        <div class="device-icon">📱</div>
+                        <div class="device-name">Tablet</div>
+                    </div>
+                    <div class="device-item">
+                        <div class="device-icon">📲</div>
+                        <div class="device-name">Mobile</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

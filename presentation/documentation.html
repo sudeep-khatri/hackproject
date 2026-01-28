@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Reference Materials</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px; /* keep title top padding */
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 24px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 6px;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #6b7280;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+        /* Refreshed layout: left docs in two columns side-by-side, right quick refs + resources compressed */
+        .doc-categories {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+            align-items: start;
+        }
+        /* Left container: place developer and user columns side-by-side to save vertical space */
+        .left-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .doc-column {
+            background: white;
+            padding: 8px;
+            border-top: 4px solid #3b82f6;
+        }
+        .doc-column.user { border-top-color: #8b5cf6; }
+        .column-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .column-icon { font-size: 18px; }
+        .doc-list { display: flex; flex-direction: column; gap: 6px; }
+        .doc-item { background: white; padding: 6px; border-top: 3px solid #3b82f6; }
+        .doc-column.user .doc-item { border-top-color: #8b5cf6; }
+        .doc-name { font-size: 12px; font-weight: 700; color: #1f2937; margin-bottom: 4px; font-family: 'Roboto Mono', monospace; }
+        .doc-description { font-size: 11px; color: #6b7280; line-height: 1.4; margin-bottom: 6px; }
+        .doc-topics { display: flex; flex-wrap: wrap; gap: 6px; }
+        .topic-tag { background: rgba(59, 130, 246, 0.1); color: #3b82f6; padding: 3px 6px; font-size: 10px; font-weight: 600; border-top: 1px solid #3b82f6; }
+        .doc-column.user .topic-tag { background: rgba(139, 92, 246, 0.1); color: #8b5cf6; border-top-color: #8b5cf6; }
+        /* Right-side combined area */
+        .side-column { display: flex; flex-direction: column; gap: 10px; }
+        .quick-reference {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%);
+            padding: 10px;
+            border-top: 4px solid #3b82f6;
+        }
+        .reference-title { font-size: 16px; font-weight: 700; color: #1e40af; margin-bottom: 8px; }
+        /* Use two columns to reduce vertical stacking */
+        .reference-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .reference-item { background: white; padding: 8px; border-top: 2px solid #3b82f6; }
+        .reference-item:nth-child(2) { border-top-color: #8b5cf6; }
+        .reference-item:nth-child(3) { border-top-color: #10b981; }
+        .reference-item:nth-child(4) { border-top-color: #f59e0b; }
+        .reference-item:nth-child(5) { border-top-color: #ef4444; }
+        .reference-category { font-size: 12px; font-weight: 700; color: #1f2937; margin-bottom: 6px; }
+        .reference-links { display: flex; flex-direction: column; gap: 6px; }
+        .reference-link { font-size: 11px; color: #6b7280; display: flex; gap: 6px; line-height: 1.4; }
+        .link-bullet { color: #3b82f6; font-weight: 700; flex-shrink: 0; }
+        .reference-item:nth-child(2) .link-bullet { color: #8b5cf6; }
+        .reference-item:nth-child(3) .link-bullet { color: #10b981; }
+        .reference-item:nth-child(4) .link-bullet { color: #f59e0b; }
+        .reference-item:nth-child(5) .link-bullet { color: #ef4444; }
+        .additional-resources { background: white; padding: 8px; border-top: 4px solid #10b981; }
+        .resources-title { font-size: 14px; font-weight: 700; color: #1f2937; margin-bottom: 6px; }
+        .resources-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .resource-item { background: rgba(16, 185, 129, 0.05); padding: 6px; border-top: 2px solid #10b981; }
+        .resource-label { font-size: 11px; font-weight: 700; color: #1f2937; margin-bottom: 6px; }
+        .resource-description { font-size: 10px; color: #6b7280; line-height: 1.4; }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">Comprehensive Reference Materials</div>
+            <div class="subtitle">Complete documentation for developers, users, and contributors</div>
+
+            <!-- Refreshed layout: left docs side-by-side, right quick refs + resources compressed -->
+            <div class="doc-categories">
+                <!-- Left: two columns side-by-side to cut vertical height -->
+                <div class="left-group">
+                    <div class="doc-column">
+                        <div class="column-title">
+                            <span class="column-icon">👨‍💻</span>
+                            <span>Developer Documentation</span>
+                        </div>
+                        <div class="doc-list">
+                            <div class="doc-item">
+                                <div class="doc-name">README.md</div>
+                                <div class="doc-description">Quick start guide with installation steps and project overview.</div>
+                                <div class="doc-topics">
+                                    <span class="topic-tag">Setup</span>
+                                    <span class="topic-tag">Installation</span>
+                                    <span class="topic-tag">Features</span>
+                                </div>
+                            </div>
+
+                            <div class="doc-item">
+                                <div class="doc-name">ARCHITECTURE.md</div>
+                                <div class="doc-description">System design, database schema, and component relationships.</div>
+                                <div class="doc-topics">
+                                    <span class="topic-tag">Design</span>
+                                    <span class="topic-tag">Database</span>
+                                    <span class="topic-tag">APIs</span>
+                                </div>
+                            </div>
+
+                            <div class="doc-item">
+                                <div class="doc-name">API Documentation</div>
+                                <div class="doc-description">Endpoint reference with request/response examples and error codes.</div>
+                                <div class="doc-topics">
+                                    <span class="topic-tag">REST</span>
+                                    <span class="topic-tag">tRPC</span>
+                                    <span class="topic-tag">Examples</span>
+                                </div>
+                            </div>
+
+                            <div class="doc-item">
+                                <div class="doc-name">ML Documentation</div>
+                                <div class="doc-description">Model training process, feature engineering, and prediction logic.</div>
+                                <div class="doc-topics">
+                                    <span class="topic-tag">ML</span>
+                                    <span class="topic-tag">Python</span>
+                                    <span class="topic-tag">Training</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="doc-column user">
+                        <div class="column-title">
+                            <span class="column-icon">👥</span>
+                            <span>User & Community Docs</span>
+                        </div>
+                        <div class="doc-list">
+                            <div class="doc-item">
+                                <div class="doc-name">Getting Started Guide</div>
+                                <div class="doc-description">Step-by-step instructions for new users to create account and explore features.</div>
+                                <div class="doc-topics">
+                                    <span class="topic-tag">Onboarding</span>
+                                    <span class="topic-tag">Tutorial</span>
+                                    <span class="topic-tag">Features</span>
+                                </div>
+                            </div>
+
+                            <div class="doc-item">
+                                <div class="doc-name">Health Advice Guide</div>
+                                <div class="doc-description">Understanding AQI levels, health risks, and recommendations.</div>
+                                <div class="doc-topics">
+                                    <span class="topic-tag">Health</span>
+                                    <span class="topic-tag">AQI</span>
+                                    <span class="topic-tag">Advice</span>
+                                </div>
+                            </div>
+
+                            <div class="doc-item">
+                                <div class="doc-name">Community Reporting</div>
+                                <div class="doc-description">How to submit pollution reports and contribute to community data.</div>
+                                <div class="doc-topics">
+                                    <span class="topic-tag">Community</span>
+                                    <span class="topic-tag">Reports</span>
+                                    <span class="topic-tag">Maps</span>
+                                </div>
+                            </div>
+
+                            <div class="doc-item">
+                                <div class="doc-name">FAQ & Troubleshooting</div>
+                                <div class="doc-description">Common questions, troubleshooting steps, and contact information.</div>
+                                <div class="doc-topics">
+                                    <span class="topic-tag">FAQ</span>
+                                    <span class="topic-tag">Support</span>
+                                    <span class="topic-tag">Help</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Combined quick reference and additional resources in compressed grids -->
+                <div class="side-column">
+                    <div class="quick-reference">
+                        <div class="reference-title">📚 Quick Reference Links by Category</div>
+                        <div class="reference-grid">
+                            <div class="reference-item">
+                                <div class="reference-category">Setup & Installation</div>
+                                <div class="reference-links">
+                                    <div class="reference-link"><span class="link-bullet">•</span><span>Prerequisites & dependencies</span></div>
+                                    <div class="reference-link"><span class="link-bullet">•</span><span>Running locally</span></div>
+                                </div>
+                            </div>
+
+                            <div class="reference-item">
+                                <div class="reference-category">API Reference</div>
+                                <div class="reference-links">
+                                    <div class="reference-link"><span class="link-bullet">•</span><span>/aqi/current</span></div>
+                                    <div class="reference-link"><span class="link-bullet">•</span><span>/aqi/predict</span></div>
+                                </div>
+                            </div>
+
+                            <div class="reference-item">
+                                <div class="reference-category">ML & Predictions</div>
+                                <div class="reference-links">
+                                    <div class="reference-link"><span class="link-bullet">•</span><span>Model architecture</span></div>
+                                    <div class="reference-link"><span class="link-bullet">•</span><span>Training pipeline</span></div>
+                                </div>
+                            </div>
+
+                            <div class="reference-item">
+                                <div class="reference-category">Deployment</div>
+                                <div class="reference-links">
+                                    <div class="reference-link"><span class="link-bullet">•</span><span>Docker setup</span></div>
+                                    <div class="reference-link"><span class="link-bullet">•</span><span>CI/CD pipeline</span></div>
+                                </div>
+                            </div>
+
+                            <div class="reference-item">
+                                <div class="reference-category">Community & Support</div>
+                                <div class="reference-links">
+                                    <div class="reference-link"><span class="link-bullet">•</span><span>Contributing guide</span></div>
+                                    <div class="reference-link"><span class="link-bullet">•</span><span>Contact support</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="additional-resources">
+                        <div class="resources-title">🔗 Additional Resources & Tools</div>
+                        <div class="resources-grid">
+                            <div class="resource-item">
+                                <div class="resource-label">External APIs</div>
+                                <div class="resource-description">OpenWeatherMap, IQAir, and OpenAQ API docs.</div>
+                            </div>
+                            <div class="resource-item">
+                                <div class="resource-label">Frontend Components</div>
+                                <div class="resource-description">React component library docs and Tailwind utilities.</div>
+                            </div>
+                            <div class="resource-item">
+                                <div class="resource-label">Testing & Quality</div>
+                                <div class="resource-description">Vitest unit and integration test examples.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

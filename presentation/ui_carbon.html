@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Environmental Education Content</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px; /* keep as required */
+            background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px; /* do not change */
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 24px; /* reduced horizontal padding */
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 16px; /* slightly reduced */
+        }
+        /* Make categories a single horizontal row to avoid vertical stacking */
+        .categories-grid {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            overflow-x: auto; /* allow horizontal scroll instead of growing vertically */
+            padding-bottom: 8px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .category-card {
+            background: white;
+            padding: 10px; /* reduced internal padding */
+            border-top: 4px solid #10b981;
+            min-width: 300px; /* keep cards readable while forcing horizontal layout */
+            flex: 0 0 300px;
+        }
+        .category-icon {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+        .category-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+        .tips-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px; /* reduced gap */
+        }
+        .tip-item {
+            background: rgba(16, 185, 129, 0.05);
+            padding: 8px; /* reduced padding */
+            border-left: 3px solid #10b981;
+        }
+        .tip-action {
+            font-size: 12px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+        .tip-impact {
+            font-size: 11px;
+            color: #059669;
+            font-weight: 600;
+        }
+        .impact-section {
+            background: rgba(16, 185, 129, 0.08);
+            padding: 12px; /* slightly reduced */
+            border-top: 4px solid #10b981;
+            margin-bottom: 12px;
+        }
+        .impact-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #065f46;
+            margin-bottom: 8px;
+        }
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        .impact-item {
+            background: white;
+            padding: 10px; /* reduced padding */
+            border-top: 2px solid #10b981;
+            text-align: center;
+        }
+        .impact-value {
+            font-size: 18px;
+            font-weight: 800;
+            color: #059669;
+            margin-bottom: 4px;
+        }
+        .impact-label {
+            font-size: 11px;
+            color: #6b7280;
+            line-height: 1.2;
+        }
+        .benefits-section {
+            background: white;
+            padding: 12px; /* slightly reduced */
+            border-top: 4px solid #3b82f6;
+        }
+        .benefits-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .benefit-item {
+            background: rgba(16, 185, 129, 0.08);
+            padding: 8px; /* reduced padding */
+            border-left: 2px solid #10b981;
+        }
+        .benefit-icon {
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+        .benefit-text {
+            font-size: 12px;
+            color: #1f2937;
+            font-weight: 600;
+            line-height: 1.2; /* tighten line-height to reduce height */
+        }
+        /* Small visual tweaks to hide the scrollbar on some platforms without changing layout */
+        .categories-grid::-webkit-scrollbar { height: 8px; }
+        .categories-grid::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">Carbon Footprint Tips & Environmental Impact</div>
+            
+            <!-- Categories as a single horizontal row (one tip per category to reduce vertical space) -->
+            <div class="categories-grid">
+                <!-- Transportation -->
+                <div class="category-card">
+                    <div class="category-icon">🚗</div>
+                    <div class="category-title">Transportation</div>
+                    <div class="tips-list">
+                        <div class="tip-item">
+                            <div class="tip-action">Use public transport</div>
+                            <div class="tip-impact">↓ 4.6 kg CO₂/week</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Home Energy -->
+                <div class="category-card">
+                    <div class="category-icon">⚡</div>
+                    <div class="category-title">Home Energy</div>
+                    <div class="tips-list">
+                        <div class="tip-item">
+                            <div class="tip-action">LED lighting</div>
+                            <div class="tip-impact">↓ 0.3 kg CO₂/month</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Diet -->
+                <div class="category-card">
+                    <div class="category-icon">🥗</div>
+                    <div class="category-title">Diet & Food</div>
+                    <div class="tips-list">
+                        <div class="tip-item">
+                            <div class="tip-action">Reduce meat consumption</div>
+                            <div class="tip-impact">↓ 1.5 kg CO₂/day</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Efficiency -->
+                <div class="category-card">
+                    <div class="category-icon">♻️</div>
+                    <div class="category-title">Efficiency</div>
+                    <div class="tips-list">
+                        <div class="tip-item">
+                            <div class="tip-action">Recycle materials</div>
+                            <div class="tip-impact">↓ 0.6 kg CO₂/week</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Water -->
+                <div class="category-card">
+                    <div class="category-icon">💧</div>
+                    <div class="category-title">Water Conservation</div>
+                    <div class="tips-list">
+                        <div class="tip-item">
+                            <div class="tip-action">Shorter showers</div>
+                            <div class="tip-impact">↓ 0.2 kg CO₂/day</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Consumption -->
+                <div class="category-card">
+                    <div class="category-icon">🛍️</div>
+                    <div class="category-title">Consumption</div>
+                    <div class="tips-list">
+                        <div class="tip-item">
+                            <div class="tip-action">Buy less stuff</div>
+                            <div class="tip-impact">↓ 1.2 kg CO₂/week</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Impact Comparison Section (kept, but tightened padding) -->
+            <div class="impact-section">
+                <div class="impact-title">📊 Cumulative Impact: Adopting All Tips</div>
+                <div class="impact-grid">
+                    <div class="impact-item">
+                        <div class="impact-value">28.8</div>
+                        <div class="impact-label">kg CO₂ Saved Per Week</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-value">1,497</div>
+                        <div class="impact-label">kg CO₂ Saved Per Year</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-value">↓ 35%</div>
+                        <div class="impact-label">Average Carbon Footprint Reduction</div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-value">📈</div>
+                        <div class="impact-label">Improved Local Air Quality</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Benefits Section (shortened text for height efficiency) -->
+            <div class="benefits-section">
+                <div class="benefits-title">🌍 Air Quality & Health Benefits</div>
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🫁</div>
+                        <div class="benefit-text">Reduced PM2.5 improves respiratory health.</div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">❤️</div>
+                        <div class="benefit-text">Lower pollution reduces heart and asthma risks.</div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🌱</div>
+                        <div class="benefit-text">Sustainable practices support cleaner ecosystems.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

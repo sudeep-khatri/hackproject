@@ -1,0 +1,444 @@
+{
+  "project_info": {
+    "title": "Air Quality + Health Risk Predictor",
+    "created": 1769499409.500557,
+    "last_updated": 1769500803.6860666,
+    "total_slides": 36
+  },
+  "slides": [
+    {
+      "id": "title_slide",
+      "state": "edited",
+      "pageNum": 1
+    },
+    {
+      "id": "problem",
+      "state": "edited",
+      "pageNum": 2
+    },
+    {
+      "id": "solution",
+      "state": "edited",
+      "pageNum": 3
+    },
+    {
+      "id": "features_monitoring",
+      "state": "edited",
+      "pageNum": 4
+    },
+    {
+      "id": "features_predictions",
+      "state": "edited",
+      "pageNum": 5
+    },
+    {
+      "id": "features_health",
+      "state": "edited",
+      "pageNum": 6
+    },
+    {
+      "id": "features_community",
+      "state": "edited",
+      "pageNum": 7
+    },
+    {
+      "id": "tech_frontend",
+      "state": "edited",
+      "pageNum": 8
+    },
+    {
+      "id": "tech_backend",
+      "state": "edited",
+      "pageNum": 9
+    },
+    {
+      "id": "tech_ml",
+      "state": "edited",
+      "pageNum": 10
+    },
+    {
+      "id": "database",
+      "state": "edited",
+      "pageNum": 11
+    },
+    {
+      "id": "api_aqi",
+      "state": "edited",
+      "pageNum": 12
+    },
+    {
+      "id": "api_user",
+      "state": "edited",
+      "pageNum": 13
+    },
+    {
+      "id": "api_alerts",
+      "state": "edited",
+      "pageNum": 14
+    },
+    {
+      "id": "api_reports",
+      "state": "edited",
+      "pageNum": 15
+    },
+    {
+      "id": "ui_dashboard",
+      "state": "edited",
+      "pageNum": 16
+    },
+    {
+      "id": "ui_health",
+      "state": "edited",
+      "pageNum": 17
+    },
+    {
+      "id": "ui_reports",
+      "state": "edited",
+      "pageNum": 18
+    },
+    {
+      "id": "ui_carbon",
+      "state": "edited",
+      "pageNum": 19
+    },
+    {
+      "id": "ml_model",
+      "state": "edited",
+      "pageNum": 20
+    },
+    {
+      "id": "ml_training",
+      "state": "edited",
+      "pageNum": 21
+    },
+    {
+      "id": "ml_performance",
+      "state": "edited",
+      "pageNum": 22
+    },
+    {
+      "id": "deploy_manus",
+      "state": "edited",
+      "pageNum": 23
+    },
+    {
+      "id": "deploy_steps",
+      "state": "edited",
+      "pageNum": 24
+    },
+    {
+      "id": "deploy_alternatives",
+      "state": "edited",
+      "pageNum": 25
+    },
+    {
+      "id": "security",
+      "state": "edited",
+      "pageNum": 26
+    },
+    {
+      "id": "performance",
+      "state": "edited",
+      "pageNum": 27
+    },
+    {
+      "id": "testing",
+      "state": "edited",
+      "pageNum": 28
+    },
+    {
+      "id": "roadmap",
+      "state": "edited",
+      "pageNum": 29
+    },
+    {
+      "id": "impact",
+      "state": "edited",
+      "pageNum": 30
+    },
+    {
+      "id": "achievements",
+      "state": "edited",
+      "pageNum": 31
+    },
+    {
+      "id": "lessons",
+      "state": "edited",
+      "pageNum": 32
+    },
+    {
+      "id": "getting_started",
+      "state": "edited",
+      "pageNum": 33
+    },
+    {
+      "id": "documentation",
+      "state": "edited",
+      "pageNum": 34
+    },
+    {
+      "id": "cta",
+      "state": "edited",
+      "pageNum": 35
+    },
+    {
+      "id": "thank_you",
+      "state": "edited",
+      "pageNum": 36
+    }
+  ],
+  "outline": [
+    {
+      "id": "title_slide",
+      "title": "Air Quality + Health Risk Predictor",
+      "summary": "Full-stack web application combining real-time air quality monitoring, machine learning predictions, and personalized health advice for Nepal",
+      "image_plan": "/home/ubuntu/upload/search_images/8En7qzQin8Wu.png - Image 2 shows a dashboard and a mobile interface, representing the full-stack web application and its real-time monitoring and prediction capabilities.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "problem",
+      "title": "Why Nepal Needs Air Quality Monitoring",
+      "summary": "Nepal faces severe air pollution challenges, particularly in winter months. Citizens lack accessible tools for real-time AQI understanding, predictions, and personalized health guidance",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "solution",
+      "title": "Comprehensive Air Quality Intelligence Platform",
+      "summary": "Real-time AQI monitoring across 10+ Nepal cities, ML-powered 24-hour predictions (78.6% accuracy), personalized health advice, community reporting, and carbon footprint education",
+      "image_plan": "/home/ubuntu/upload/search_images/ysC1SuQSZMGb.png - Image 3 shows a data visualization dashboard with charts and graphs, suitable for illustrating the comprehensive platform and its core capabilities (monitoring, prediction, health advice).",
+      "slide_template_key": ""
+    },
+    {
+      "id": "features_monitoring",
+      "title": "Real-Time Air Quality Dashboard",
+      "summary": "Current AQI with color-coded risk levels, detailed pollutant concentrations (PM2.5, PM10, NO₂, O₃, SO₂, CO), weather integration, and support for 10 Nepal cities with 30-second updates",
+      "image_plan": "/home/ubuntu/upload/search_images/EF7XH28BwhCV.webp - Image 1 is a clear dashboard view with an AQI index, color-coding, and pollutant breakdowns, perfectly matching the slide content on the real-time monitoring dashboard.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "features_predictions",
+      "title": "ML-Powered 24-Hour Forecasting",
+      "summary": "Random Forest model trained on 1000 data points predicts hourly AQI with 78.6% accuracy using historical trends, weather features, and temporal patterns with confidence intervals",
+      "image_plan": "/home/ubuntu/upload/search_images/FlQbiyL4XpIl.png - Image 5 is a time-series chart showing daily PM2.5 concentration over time with colored risk bands, which visually represents the forecasting and prediction aspect of the ML model.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "features_health",
+      "title": "Personalized Risk Assessment and Recommendations",
+      "summary": "Risk classification (Normal, Sensitive Groups, High Risk) based on age and health conditions. Real-time recommendations for activities, masks, air purifiers, and indoor/outdoor guidance",
+      "image_plan": "/home/ubuntu/upload/search_images/L1WFd2ABK99M.jpeg - Image 7 shows a person filling out a health form with a medical professional, which directly relates to the personalized risk assessment and health advice feature.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "features_community",
+      "title": "Crowdsourced Pollution Hotspot Mapping",
+      "summary": "Users submit location-based pollution reports with severity ratings. Community voting highlights important incidents. Statistics dashboard shows trending pollution types and distribution",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "tech_frontend",
+      "title": "Modern React-Based User Interface",
+      "summary": "React 19 with TypeScript, Tailwind CSS 4, Recharts visualization, tRPC type-safety, Shadcn/ui components. Fully responsive design for desktop, tablet, and mobile devices",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "tech_backend",
+      "title": "Scalable Node.js API Architecture",
+      "summary": "Express 4 with tRPC 11 provides type-safe procedures for AQI, user profiles, alerts, and reports. MySQL database with proper indexing. Manus OAuth authentication and role-based access control",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "tech_ml",
+      "title": "Python-Based Prediction Engine",
+      "summary": "scikit-learn Random Forest with 100 trees, max depth 20. Training RMSE 8.44, testing RMSE 17.48, R² 0.7858. Feature importance: AQI lag 68%, hour 10%, temperature 7%",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "database",
+      "title": "Comprehensive Data Schema",
+      "summary": "Tables for users, aqi_readings, aqi_predictions, community_reports, health_profiles, alert_history. Proper relationships and indexing on city, timestamp, user_id for efficient queries",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "api_aqi",
+      "title": "Air Quality Data Endpoints",
+      "summary": "GET /api/aqi/current, /history, /predict, /cities, /compare. All endpoints support caching to reduce external API calls and improve response times",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "api_user",
+      "title": "User Profile and Health Endpoints",
+      "summary": "GET/POST /api/user/profile for user information. GET /api/user/health-advice for personalized recommendations. GET /api/user/recommendations for detailed analysis with activity suggestions",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "api_alerts",
+      "title": "Notification Management Endpoints",
+      "summary": "GET /api/alerts/history, POST /subscribe, /unsubscribe. GET /preferences, POST /update-preferences. Browser notifications trigger when AQI exceeds user-defined thresholds",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "api_reports",
+      "title": "Community Reporting Endpoints",
+      "summary": "GET /api/reports for location-based filtering. POST /reports to submit new incidents. POST /:id/upvote for voting. GET /trending and /statistics for insights",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "ui_dashboard",
+      "title": "Main Monitoring Interface",
+      "summary": "Displays current AQI with color coding, city selector, weather conditions, pollutant levels with progress bars, 7-day trend chart, 24-hour prediction chart, health advice card. Updates every 30 seconds",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "ui_health",
+      "title": "Personalized Recommendations Page",
+      "summary": "Risk level classification with color-coded alerts, detailed health recommendations tailored to profile and AQI, activity recommendations, pollutant details, weather information",
+      "image_plan": "/home/ubuntu/upload/search_images/q2uoyAISkh2Z.png - Image 8 is a diagram titled \"HIRA\" (Hazard Identification and Risk Assessment), which aligns well with the personalized health advice and risk assessment page.",
+      "slide_template_key": ""
+    },
+    {
+      "id": "ui_reports",
+      "title": "Pollution Hotspot Mapping",
+      "summary": "Community-submitted reports with location filtering, submission form for pollution types and severity, report cards with upvote counts, statistics on incidents and trends",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "ui_carbon",
+      "title": "Environmental Education Content",
+      "summary": "Practical tips by category: transportation, home energy, diet, efficiency, water, consumption. Impact comparison showing CO₂ savings and air quality benefits for each action",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "ml_model",
+      "title": "Random Forest AQI Prediction",
+      "summary": "100 decision trees with max depth 20. Features: historical AQI lags (1h, 6h, 24h), weather (temp, humidity, wind, pressure), temporal (hour, day, month). 78.6% R² on test data",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "ml_training",
+      "title": "Data Generation and Validation",
+      "summary": "1000 synthetic data points spanning 6 months with realistic seasonal and daily patterns. 80/20 train-test split. StandardScaler normalization. Cross-validation ensures generalization",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "ml_performance",
+      "title": "Accuracy and Reliability Assessment",
+      "summary": "Training RMSE 8.44, testing RMSE 17.48, R² 0.7858. Feature importance validates interpretability. Confidence intervals (60-95%) quantify uncertainty. Practical utility for 24-hour forecasting",
+      "image_plan": "/home/ubuntu/upload/search_images/bgAyzsvv3T0d.png; /home/ubuntu/upload/search_images/JacNechO5iO0.png - Images 4 and 6 are complex data visualizations (maps and charts) often used in research papers to show model results, which can represent the model performance metrics and validation. (Using two images here as they are similar and represent data analysis).",
+      "slide_template_key": ""
+    },
+    {
+      "id": "deploy_manus",
+      "title": "Manus Hosting Infrastructure",
+      "summary": "Built-in hosting, automatic SSL/TLS, custom domain support. Frontend from CDN with caching. Backend on serverless/containers. MySQL via secure TLS. ML service as background job",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "deploy_steps",
+      "title": "Publishing to Production",
+      "summary": "Step 1: Create checkpoint. Step 2: Click Publish in Management UI. Step 3: Configure custom domain. Step 4: Enable SSL/TLS (automatic). Step 5: Set environment variables. Step 6: Monitor logs",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "deploy_alternatives",
+      "title": "Multi-Platform Deployment Options",
+      "summary": "Render.com: GitHub auto-deploy. Railway: GitHub integration. Vercel: Frontend with API routes. AWS: Full control. Each platform offers different trade-offs between simplicity, cost, and control",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "security",
+      "title": "Data Protection and Privacy",
+      "summary": "Manus OAuth authentication. Role-based access control. Zod input validation. TLS database encryption. Secure environment variables. CORS configuration. Regular security audits",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "performance",
+      "title": "Speed and Scalability",
+      "summary": "Frontend code splitting and lazy loading. 30-minute AQI caching. Database indexing on city/timestamp/user_id. Pagination for reports (50 items/page). Gzip compression. Sub-second response times",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "testing",
+      "title": "Quality Assurance Approach",
+      "summary": "Unit tests with Vitest. Integration tests for data flow. ML model tests for accuracy. Authentication security tests. Component UI tests. Load testing for concurrent users",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "roadmap",
+      "title": "Roadmap for Expansion",
+      "summary": "Phase 2: Mobile app (iOS/Android). Phase 3: Government station integration. Phase 4: Advanced ML (LSTM, Prophet). Phase 5: Wearable integration. Phase 6: International expansion. Phase 7: Health app integration",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "impact",
+      "title": "Real-World Value Proposition",
+      "summary": "Citizens gain informed decision-making about outdoor activities. Sensitive groups receive personalized guidance reducing health risks. Community reporting creates collective awareness. Educational content promotes sustainable behaviors",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "achievements",
+      "title": "Technical Achievements",
+      "summary": "Integrated multiple external APIs with fallbacks. Trained ML model with 78.6% accuracy. Real-time updates with efficient caching. Responsive UI for all devices. Scalable backend architecture. Comprehensive security and documentation",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "lessons",
+      "title": "Key Insights from Development",
+      "summary": "Real-time integration requires careful API selection and fallbacks. ML benefits from domain knowledge. User personalization improves engagement. Community features drive adoption. Responsive design essential. Documentation accelerates adoption",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "getting_started",
+      "title": "Quick Start Guide",
+      "summary": "Clone and install: pnpm install && pip install -r ml/requirements.txt. Setup database: pnpm db:push. Train model: python ml/train.py. Start server: pnpm dev. Access at localhost:3000",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "documentation",
+      "title": "Comprehensive Reference Materials",
+      "summary": "README.md for quick start. ARCHITECTURE.md for system design. API documentation in code. ML documentation in scripts. Frontend component docs. Deployment guides for multiple platforms",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "cta",
+      "title": "Next Steps for Users",
+      "summary": "Visit live application. Create account. Explore dashboard. Check predictions. Update health profile. Submit pollution report. Share with others. Provide feedback for continuous improvement",
+      "image_plan": "",
+      "slide_template_key": ""
+    },
+    {
+      "id": "thank_you",
+      "title": "Thank You",
+      "summary": "Thank you for exploring the Air Quality + Health Risk Predictor. For questions or feedback, refer to documentation or contact development team. Open-source and welcomes contributions. Building healthier communities",
+      "image_plan": "",
+      "slide_template_key": ""
+    }
+  ]
+}

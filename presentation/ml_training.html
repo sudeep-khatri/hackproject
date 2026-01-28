@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Generation and Validation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px; /* keep title top spacing */
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 28px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 24px;
+        }
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .data-section {
+            background: white;
+            padding: 8px; /* reduced padding */
+            border-top: 4px solid #3b82f6;
+        }
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .section-icon { font-size: 16px; }
+        .data-list { display: flex; flex-direction: column; gap: 6px; }
+        .data-item {
+            background: rgba(59, 130, 246, 0.05);
+            padding: 6px; /* reduced */
+            border-left: 2px solid #3b82f6;
+        }
+        .item-label { font-size: 11px; color: #6b7280; margin-bottom: 3px; }
+        .item-value { font-size: 12px; font-weight: 700; color: #1f2937; margin-bottom: 3px; }
+        .item-description { font-size: 10px; color: #6b7280; line-height: 1.3; }
+        .generation-section { border-top-color: #3b82f6; }
+        .composition-section { border-top-color: #8b5cf6; }
+        .preprocessing-section { border-top-color: #f59e0b; }
+        .validation-section { border-top-color: #10b981; }
+        .bottom-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr; /* pipeline + summary side by side */
+            gap: 12px;
+            align-items: start;
+        }
+        .pipeline-section {
+            background: rgba(59, 130, 246, 0.08);
+            padding: 10px; /* slightly reduced */
+            border-top: 4px solid #3b82f6;
+            margin-bottom: 0;
+        }
+        .pipeline-title { font-size: 16px; font-weight: 700; color: #1e40af; margin-bottom: 8px; }
+        .pipeline-flow {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            align-items: center;
+        }
+        .pipeline-stage { background: white; padding: 8px; border-top: 2px solid #3b82f6; text-align: center; }
+        .stage-number { font-size: 12px; font-weight: 700; color: #3b82f6; margin-bottom: 4px; }
+        .stage-name { font-size: 12px; font-weight: 600; color: #1f2937; margin-bottom: 4px; }
+        .stage-detail { font-size: 10px; color: #6b7280; line-height: 1.3; }
+        .pipeline-arrow { text-align: center; font-size: 18px; color: #3b82f6; font-weight: 700; }
+        .summary-section {
+            background: white;
+            padding: 8px; /* reduced */
+            border-top: 4px solid #10b981;
+            align-self: start;
+        }
+        .summary-title { font-size: 14px; font-weight: 700; color: #1f2937; margin-bottom: 8px; }
+        .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .summary-item { background: rgba(16, 185, 129, 0.05); padding: 8px; border-left: 2px solid #10b981; }
+        .summary-label { font-size: 11px; color: #6b7280; margin-bottom: 4px; }
+        .summary-value { font-size: 14px; font-weight: 700; color: #1f2937; }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">Data Generation and Validation</div>
+
+            <!-- Four-Column Data Pipeline Grid -->
+            <div class="data-grid">
+                <!-- Generation Strategy -->
+                <div class="data-section generation-section">
+                    <div class="section-title">
+                        <span class="section-icon">🔄</span>
+                        <span>Generation Strategy</span>
+                    </div>
+                    <div class="data-list">
+                        <div class="data-item">
+                            <div class="item-label">Data Type</div>
+                            <div class="item-value">Synthetic</div>
+                            <div class="item-description">Realistic patterns based on domain knowledge</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="item-label">Time Span</div>
+                            <div class="item-value">6 Months</div>
+                            <div class="item-description">Captures seasonal variations and trends</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="item-label">Frequency</div>
+                            <div class="item-value">Hourly</div>
+                            <div class="item-description">1000 data points total (24h × 180d ÷ 4.3)</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="item-label">Pattern Types</div>
+                            <div class="item-value">Multiple</div>
+                            <div class="item-description">Seasonal, daily, and random noise</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dataset Composition -->
+                <div class="data-section composition-section">
+                    <div class="section-title">
+                        <span class="section-icon">📊</span>
+                        <span>Composition</span>
+                    </div>
+                    <div class="data-list">
+                        <div class="data-item">
+                            <div class="item-label">Total Samples</div>
+                            <div class="item-value">1,000</div>
+                            <div class="item-description">Balanced across time periods</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="item-label">Features</div>
+                            <div class="item-value">11 Total</div>
+                            <div class="item-description">3 AQI lags + 4 weather + 4 temporal</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="item-label">Target Range</div>
+                            <div class="item-value">0-500 AQI</div>
+                            <div class="item-description">Covers all risk categories</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="item-label">Missing Values</div>
+                            <div class="item-value">None</div>
+                            <div class="item-description">Complete dataset, no imputation needed</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preprocessing -->
+                <div class="data-section preprocessing-section">
+                    <div class="section-title">
+                        <span class="section-icon">⚙️</span>
+                        <span>Preprocessing</span>
+                    </div>
+                    <div class="data-list">
+                        <div class="data-item">
+                            <div class="item-label">Normalization</div>
+                            <div class="item-value">StandardScaler</div>
+                            <div class="item-description">Zero mean, unit variance</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="item-label">Feature Scaling</div>
+                            <div class="item-value">Applied</div>
+                            <div class="item-description">All features scaled to [-1, 1] range</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="item-label">Outlier Handling</div>
+                            <div class="item-value">IQR Method</div>
+                            <div class="item-description">Extreme values capped at 1.5 × IQR</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="item-label">Encoding</div>
+                            <div class="item-value">Numeric</div>
+                            <div class="item-description">All features as float32 for efficiency</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Validation -->
+                <div class="data-section validation-section">
+                    <div class="section-title">
+                        <span class="section-icon">✅</span>
+                        <span>Validation</span>
+                    </div>
+                    <div class="data-list">
+                        <div class="data-item">
+                            <div class="item-label">Train-Test Split</div>
+                            <div class="item-value">80% / 20%</div>
+                            <div class="item-description">800 training, 200 test samples</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="item-label">Cross-Validation</div>
+                            <div class="item-value">5-Fold</div>
+                            <div class="item-description">Ensures generalization across folds</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="item-label">Stratification</div>
+                            <div class="item-value">Temporal</div>
+                            <div class="item-description">Preserves temporal distribution</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="item-label">Test Set Eval</div>
+                            <div class="item-value">Unseen Data</div>
+                            <div class="item-description">Final performance on held-out set</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom row: pipeline + summary side-by-side to save vertical space -->
+            <div class="bottom-row">
+                <div class="pipeline-section">
+                    <div class="pipeline-title">📈 Data Processing Pipeline</div>
+                    <div class="pipeline-flow">
+                        <div class="pipeline-stage">
+                            <div class="stage-number">1</div>
+                            <div class="stage-name">Raw Data</div>
+                            <div class="stage-detail">1000 synthetic samples with features</div>
+                        </div>
+                        <div class="pipeline-arrow">→</div>
+                        <div class="pipeline-stage">
+                            <div class="stage-number">2</div>
+                            <div class="stage-name">Cleaning</div>
+                            <div class="stage-detail">Remove outliers, handle missing values</div>
+                        </div>
+                        <div class="pipeline-arrow">→</div>
+                        <div class="pipeline-stage">
+                            <div class="stage-number">3</div>
+                            <div class="stage-name">Normalization</div>
+                            <div class="stage-detail">StandardScaler applied to all features</div>
+                        </div>
+                        <div class="pipeline-arrow">→</div>
+                        <div class="pipeline-stage">
+                            <div class="stage-number">4</div>
+                            <div class="stage-name">Splitting</div>
+                            <div class="stage-detail">80/20 train-test with stratification</div>
+                        </div>
+                        <div class="pipeline-arrow">→</div>
+                        <div class="pipeline-stage">
+                            <div class="stage-number">5</div>
+                            <div class="stage-name">Training</div>
+                            <div class="stage-detail">Random Forest with 5-fold CV</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-section">
+                    <div class="summary-title">📋 Dataset Summary Statistics</div>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <div class="summary-label">Training Samples</div>
+                            <div class="summary-value">800</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Testing Samples</div>
+                            <div class="summary-value">200</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Total Features</div>
+                            <div class="summary-value">11</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Data Quality</div>
+                            <div class="summary-value">100%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

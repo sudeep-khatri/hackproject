@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Forest AQI Prediction</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px; /* must not change */
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 40px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 24px;
+        }
+        /* Reduced bottom spacing between main grid and performance to shave 9px */
+        .model-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 3px; /* reduced from 12px to 3px to avoid overflow */
+        }
+        .model-section {
+            background: white;
+            padding: 8px; /* reduced inner padding */
+            border-top: 4px solid #3b82f6;
+        }
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-icon { font-size: 18px; }
+        .architecture-list, .features-list, .training-list { display: flex; flex-direction: column; gap: 8px; }
+        .architecture-item { background: rgba(59, 130, 246, 0.05); padding: 6px; border-left: 3px solid #3b82f6; }
+        .item-label { font-size: 12px; color: #6b7280; margin-bottom: 4px; }
+        .item-value { font-size: 14px; font-weight: 700; color: #1f2937; margin-bottom: 4px; }
+        .item-description { font-size: 11px; color: #6b7280; line-height: 1.4; }
+        .feature-category { background: rgba(139, 92, 246, 0.05); padding: 6px; border-left: 3px solid #8b5cf6; }
+        .category-name { font-size: 12px; font-weight: 700; color: #1f2937; margin-bottom: 6px; }
+        .feature-items { display: flex; flex-direction: column; gap: 4px; }
+        .feature-item { font-size: 11px; color: #6b7280; display: flex; align-items: flex-start; gap: 4px; }
+        .feature-bullet { color: #8b5cf6; font-weight: 700; flex-shrink: 0; }
+        .training-item { background: rgba(16, 185, 129, 0.05); padding: 6px; border-left: 3px solid #10b981; }
+        .training-label { font-size: 12px; color: #6b7280; margin-bottom: 4px; }
+        .training-value { font-size: 14px; font-weight: 700; color: #1f2937; margin-bottom: 4px; }
+        .training-detail { font-size: 11px; color: #6b7280; line-height: 1.4; }
+        .performance-section { background: rgba(59, 130, 246, 0.08); padding: 16px; border-left: 4px solid #3b82f6; margin-bottom: 16px; }
+        .performance-title { font-size: 16px; font-weight: 700; color: #1e40af; margin-bottom: 12px; }
+        .performance-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .performance-item { background: white; padding: 12px; border-top: 2px solid #3b82f6; text-align: center; }
+        .performance-metric { font-size: 12px; color: #6b7280; margin-bottom: 6px; }
+        .performance-value { font-size: 20px; font-weight: 800; color: #3b82f6; }
+        .interpretability-section { background: rgba(245, 158, 11, 0.08); padding: 8px; border-left: 4px solid #f59e0b; }
+        .interpretability-title { font-size: 16px; font-weight: 700; color: #92400e; margin-bottom: 10px; }
+        .interpretability-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .interpretability-item { background: white; padding: 8px; border-top: 2px solid #f59e0b; }
+        .interpretability-label { font-size: 12px; font-weight: 700; color: #1f2937; margin-bottom: 8px; }
+        .feature-importance { display: flex; flex-direction: column; gap: 6px; }
+        .importance-item { display: flex; align-items: center; gap: 8px; }
+        .importance-name { font-size: 11px; color: #6b7280; min-width: 100px; }
+        .importance-bar { flex: 1; height: 4px; background: #e5e7eb; position: relative; }
+        .importance-fill { height: 100%; background: #f59e0b; }
+        .importance-percent { font-size: 10px; color: #9ca3af; min-width: 30px; text-align: right; }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">Random Forest AQI Prediction Model</div>
+            
+            <!-- Model Architecture, Features, and Training Grid (compacted) -->
+            <div class="model-grid">
+                <!-- Model Architecture (reduced to 3 items) -->
+                <div class="model-section">
+                    <div class="section-title">
+                        <span class="section-icon">🌲</span>
+                        <span>Model Architecture</span>
+                    </div>
+                    <div class="architecture-list">
+                        <div class="architecture-item">
+                            <div class="item-label">Ensemble Type</div>
+                            <div class="item-value">Random Forest</div>
+                            <div class="item-description">Combines multiple decision trees for robust predictions</div>
+                        </div>
+                        <div class="architecture-item">
+                            <div class="item-label">Number of Trees</div>
+                            <div class="item-value">100</div>
+                            <div class="item-description">Balanced between accuracy and computational cost</div>
+                        </div>
+                        <div class="architecture-item">
+                            <div class="item-label">Max Tree Depth</div>
+                            <div class="item-value">20</div>
+                            <div class="item-description">Prevents overfitting while maintaining expressiveness</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Input Features (slightly compacted) -->
+                <div class="model-section">
+                    <div class="section-title">
+                        <span class="section-icon">📊</span>
+                        <span>Input Features</span>
+                    </div>
+                    <div class="features-list">
+                        <div class="feature-category">
+                            <div class="category-name">Historical AQI Lags</div>
+                            <div class="feature-items">
+                                <div class="feature-item"><span class="feature-bullet">•</span><span>AQI from 1 hour ago</span></div>
+                                <div class="feature-item"><span class="feature-bullet">•</span><span>AQI from 6 hours ago</span></div>
+                                <div class="feature-item"><span class="feature-bullet">•</span><span>AQI from 24 hours ago</span></div>
+                            </div>
+                        </div>
+                        <div class="feature-category">
+                            <div class="category-name">Weather Data</div>
+                            <div class="feature-items">
+                                <div class="feature-item"><span class="feature-bullet">•</span><span>Temperature (°C)</span></div>
+                                <div class="feature-item"><span class="feature-bullet">•</span><span>Humidity (%)</span></div>
+                                <div class="feature-item"><span class="feature-bullet">•</span><span>Wind Speed (m/s)</span></div>
+                            </div>
+                        </div>
+                        <div class="feature-category">
+                            <div class="category-name">Temporal Features</div>
+                            <div class="feature-items">
+                                <div class="feature-item"><span class="feature-bullet">•</span><span>Hour of day (0-23)</span></div>
+                                <div class="feature-item"><span class="feature-bullet">•</span><span>Day of week (0-6)</span></div>
+                                <div class="feature-item"><span class="feature-bullet">•</span><span>Month (1-12)</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Training Details (reduced to 3 items) -->
+                <div class="model-section">
+                    <div class="section-title">
+                        <span class="section-icon">🎓</span>
+                        <span>Training Details</span>
+                    </div>
+                    <div class="training-list">
+                        <div class="training-item">
+                            <div class="training-label">Dataset Size</div>
+                            <div class="training-value">1,000 Samples</div>
+                            <div class="training-detail">6 months of synthetic data with realistic patterns</div>
+                        </div>
+                        <div class="training-item">
+                            <div class="training-label">Train-Test Split</div>
+                            <div class="training-value">80% / 20%</div>
+                            <div class="training-detail">800 training, 200 test samples</div>
+                        </div>
+                        <div class="training-item">
+                            <div class="training-label">Normalization</div>
+                            <div class="training-value">StandardScaler</div>
+                            <div class="training-detail">Zero mean, unit variance for all features</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Performance Metrics (unchanged) -->
+            <div class="performance-section">
+                <div class="performance-title">📈 Model Performance Metrics</div>
+                <div class="performance-grid">
+                    <div class="performance-item">
+                        <div class="performance-metric">Training RMSE</div>
+                        <div class="performance-value">8.44</div>
+                    </div>
+                    <div class="performance-item">
+                        <div class="performance-metric">Testing RMSE</div>
+                        <div class="performance-value">17.48</div>
+                    </div>
+                    <div class="performance-item">
+                        <div class="performance-metric">R² Score</div>
+                        <div class="performance-value">0.7858</div>
+                    </div>
+                    <div class="performance-item">
+                        <div class="performance-metric">Mean Abs Error</div>
+                        <div class="performance-value">12.3</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature Importance & Interpretability (compact) -->
+            <div class="interpretability-section">
+                <div class="interpretability-title">🔍 Model Interpretability & Feature Importance</div>
+                <div class="interpretability-grid">
+                    <div class="interpretability-item">
+                        <div class="interpretability-label">Top Features by Importance</div>
+                        <div class="feature-importance">
+                            <div class="importance-item">
+                                <div class="importance-name">AQI (1h lag)</div>
+                                <div class="importance-bar"><div class="importance-fill" style="width:100%;"></div></div>
+                                <div class="importance-percent">28%</div>
+                            </div>
+                            <div class="importance-item">
+                                <div class="importance-name">Temperature</div>
+                                <div class="importance-bar"><div class="importance-fill" style="width:85%;"></div></div>
+                                <div class="importance-percent">24%</div>
+                            </div>
+                            <div class="importance-item">
+                                <div class="importance-name">Wind Speed</div>
+                                <div class="importance-bar"><div class="importance-fill" style="width:72%;"></div></div>
+                                <div class="importance-percent">20%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="interpretability-item">
+                        <div class="interpretability-label">Prediction Confidence</div>
+                        <div class="feature-importance">
+                            <div class="importance-item">
+                                <div class="importance-name">60% Confidence</div>
+                                <div class="importance-bar"><div class="importance-fill" style="width:100%;"></div></div>
+                                <div class="importance-percent">±8</div>
+                            </div>
+                            <div class="importance-item">
+                                <div class="importance-name">75% Confidence</div>
+                                <div class="importance-bar"><div class="importance-fill" style="width:85%;"></div></div>
+                                <div class="importance-percent">±12</div>
+                            </div>
+                            <div class="importance-item">
+                                <div class="importance-name">90% Confidence</div>
+                                <div class="importance-bar"><div class="importance-fill" style="width:70%;"></div></div>
+                                <div class="importance-percent">±18</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

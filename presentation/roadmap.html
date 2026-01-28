@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roadmap for Expansion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px; /* keep title spacing */
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 40px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 24px;
+        }
+        /* Two-column timeline to reduce vertical height */
+        .timeline-container {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+        .timeline-column {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .phase-card {
+            display: grid;
+            grid-template-columns: 60px 1fr;
+            gap: 12px;
+            background: white;
+            padding: 8px; /* reduced inner padding */
+            border-top: 4px solid #3b82f6;
+        }
+        .phase-card.phase-1 { border-top-color: #3b82f6; }
+        .phase-card.phase-2 { border-top-color: #8b5cf6; }
+        .phase-card.phase-3 { border-top-color: #f59e0b; }
+        .phase-card.phase-4 { border-top-color: #10b981; }
+        .phase-card.phase-5 { border-top-color: #ef4444; }
+        .phase-card.phase-6 { border-top-color: #06b6d4; }
+        .phase-card.phase-7 { border-top-color: #ec4899; }
+        .phase-marker {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        .phase-number {
+            width: 48px;
+            height: 48px;
+            border-radius: 0;
+            background: #3b82f6;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .phase-card.phase-1 .phase-number { background: #3b82f6; }
+        .phase-card.phase-2 .phase-number { background: #8b5cf6; }
+        .phase-card.phase-3 .phase-number { background: #f59e0b; }
+        .phase-card.phase-4 .phase-number { background: #10b981; }
+        .phase-card.phase-5 .phase-number { background: #ef4444; }
+        .phase-card.phase-6 .phase-number { background: #06b6d4; }
+        .phase-card.phase-7 .phase-number { background: #ec4899; }
+        .timeline-dot {
+            width: 8px;
+            height: 8px;
+            background: #3b82f6;
+            border-radius: 0;
+            flex-grow: 1;
+            max-height: 14px;
+        }
+        .phase-card.phase-2 .timeline-dot { background: #8b5cf6; }
+        .phase-card.phase-3 .timeline-dot { background: #f59e0b; }
+        .phase-card.phase-4 .timeline-dot { background: #10b981; }
+        .phase-card.phase-5 .timeline-dot { background: #ef4444; }
+        .phase-card.phase-6 .timeline-dot { background: #06b6d4; }
+        .phase-card.phase-7 .timeline-dot { background: #ec4899; }
+        .phase-content {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .phase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2px;
+        }
+        .phase-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        .phase-timeline {
+            font-size: 11px;
+            font-weight: 600;
+            color: #6b7280;
+            background: rgba(107, 114, 128, 0.1);
+            padding: 4px 8px;
+        }
+        /* Remove long descriptions to save vertical space */
+        .phase-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        .feature-item {
+            background: rgba(59, 130, 246, 0.05);
+            padding: 4px; /* reduced */
+            border-top: 2px solid #3b82f6;
+            font-size: 10px;
+            color: #6b7280;
+            line-height: 1.3;
+        }
+        .phase-card.phase-2 .feature-item { background: rgba(139, 92, 246, 0.05); border-top-color: #8b5cf6; }
+        .phase-card.phase-3 .feature-item { background: rgba(245, 158, 11, 0.05); border-top-color: #f59e0b; }
+        .phase-card.phase-4 .feature-item { background: rgba(16, 185, 129, 0.05); border-top-color: #10b981; }
+        .phase-card.phase-5 .feature-item { background: rgba(239, 68, 68, 0.05); border-top-color: #ef4444; }
+        .phase-card.phase-6 .feature-item { background: rgba(6, 182, 212, 0.05); border-top-color: #06b6d4; }
+        .phase-card.phase-7 .feature-item { background: rgba(236, 72, 153, 0.05); border-top-color: #ec4899; }
+        .vision-section {
+            background: rgba(59, 130, 246, 0.08);
+            padding: 8px; /* reduced */
+            border-top: 4px solid #3b82f6;
+            margin-top: 8px;
+        }
+        .vision-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 8px;
+        }
+        .vision-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .vision-item {
+            background: white;
+            padding: 8px; /* reduced */
+            border-top: 2px solid #3b82f6;
+        }
+        .vision-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 6px;
+        }
+        .vision-text {
+            font-size: 11px;
+            color: #6b7280;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">Roadmap for Expansion</div>
+            
+            <!-- Timeline in two columns to cut vertical space -->
+            <div class="timeline-container">
+                <div class="timeline-column">
+                    <!-- Phase 1 -->
+                    <div class="phase-card phase-1">
+                        <div class="phase-marker">
+                            <div class="phase-number">1</div>
+                            <div class="timeline-dot"></div>
+                        </div>
+                        <div class="phase-content">
+                            <div class="phase-header">
+                                <div class="phase-title">Mobile App (iOS/Android)</div>
+                                <div class="phase-timeline">Q2 2026</div>
+                            </div>
+                            <div class="phase-features">
+                                <div class="feature-item">• Push notifications</div>
+                                <div class="feature-item">• Offline mode</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Phase 3 -->
+                    <div class="phase-card phase-3">
+                        <div class="phase-marker">
+                            <div class="phase-number">3</div>
+                            <div class="timeline-dot"></div>
+                        </div>
+                        <div class="phase-content">
+                            <div class="phase-header">
+                                <div class="phase-title">Advanced ML Models</div>
+                                <div class="phase-timeline">Q4 2026</div>
+                            </div>
+                            <div class="phase-features">
+                                <div class="feature-item">• LSTM models</div>
+                                <div class="feature-item">• Prophet seasonality</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Phase 5 -->
+                    <div class="phase-card phase-5">
+                        <div class="phase-marker">
+                            <div class="phase-number">5</div>
+                            <div class="timeline-dot"></div>
+                        </div>
+                        <div class="phase-content">
+                            <div class="phase-header">
+                                <div class="phase-title">International Expansion</div>
+                                <div class="phase-timeline">Q2 2027</div>
+                            </div>
+                            <div class="phase-features">
+                                <div class="feature-item">• Multi-language</div>
+                                <div class="feature-item">• Regional standards</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Phase 7 -->
+                    <div class="phase-card phase-7">
+                        <div class="phase-marker">
+                            <div class="phase-number">7</div>
+                            <div class="timeline-dot"></div>
+                        </div>
+                        <div class="phase-content">
+                            <div class="phase-header">
+                                <div class="phase-title">AI-Powered Health Assistant</div>
+                                <div class="phase-timeline">Q4 2027</div>
+                            </div>
+                            <div class="phase-features">
+                                <div class="feature-item">• Natural language Q&amp;A</div>
+                                <div class="feature-item">• Personalized tips</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-column">
+                    <!-- Phase 2 -->
+                    <div class="phase-card phase-2">
+                        <div class="phase-marker">
+                            <div class="phase-number">2</div>
+                            <div class="timeline-dot"></div>
+                        </div>
+                        <div class="phase-content">
+                            <div class="phase-header">
+                                <div class="phase-title">Government Station Integration</div>
+                                <div class="phase-timeline">Q3 2026</div>
+                            </div>
+                            <div class="phase-features">
+                                <div class="feature-item">• Real-time feeds</div>
+                                <div class="feature-item">• Official badges</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Phase 4 -->
+                    <div class="phase-card phase-4">
+                        <div class="phase-marker">
+                            <div class="phase-number">4</div>
+                            <div class="timeline-dot"></div>
+                        </div>
+                        <div class="phase-content">
+                            <div class="phase-header">
+                                <div class="phase-title">Wearable Device Integration</div>
+                                <div class="phase-timeline">Q1 2027</div>
+                            </div>
+                            <div class="phase-features">
+                                <div class="feature-item">• HealthKit</div>
+                                <div class="feature-item">• Fitbit API</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Phase 6 -->
+                    <div class="phase-card phase-6">
+                        <div class="phase-marker">
+                            <div class="phase-number">6</div>
+                            <div class="timeline-dot"></div>
+                        </div>
+                        <div class="phase-content">
+                            <div class="phase-header">
+                                <div class="phase-title">Health App Integration</div>
+                                <div class="phase-timeline">Q3 2027</div>
+                            </div>
+                            <div class="phase-features">
+                                <div class="feature-item">• Apple Health</div>
+                                <div class="feature-item">• Google Fit</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Future Vision (shortened) -->
+            <div class="vision-section">
+                <div class="vision-title">🚀 Long-Term Vision (2028+)</div>
+                <div class="vision-grid">
+                    <div class="vision-item">
+                        <div class="vision-label">Global Coverage</div>
+                        <div class="vision-text">Expand to 50+ countries with localized monitoring and guidance.</div>
+                    </div>
+                    <div class="vision-item">
+                        <div class="vision-label">IoT Sensors</div>
+                        <div class="vision-text">Deploy distributed IoT sensors for hyperlocal measurements.</div>
+                    </div>
+                    <div class="vision-item">
+                        <div class="vision-label">Healthcare Integration</div>
+                        <div class="vision-text">Partner with clinics to integrate AQ data into care.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

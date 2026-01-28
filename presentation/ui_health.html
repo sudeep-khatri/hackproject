@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Recommendations Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px; /* do not remove */
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding-top: 60px; /* keep upper padding */
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 24px; /* shrink side padding */
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 12px; /* reduced spacing under title */
+        }
+        /* Layout: 3 columns to reduce vertical stacking */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+            align-items: start;
+        }
+        .column { display: flex; flex-direction: column; gap: 12px; }
+        .risk-section, .recommendations-section, .details-section, .image-container {
+            background: white;
+            padding: 8px; /* shrink inner padding */
+            border-radius: 4px;
+        }
+        .risk-section { border-top: 4px solid #3b82f6; }
+        .recommendations-section { border-top: 4px solid #10b981; }
+        .details-section { border-top: 4px solid #f59e0b; }
+        .image-container { border-top: 4px solid #8b5cf6; display:flex; align-items:center; justify-content:center; }
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px; /* reduced */
+        }
+        .risk-levels { display:flex; flex-direction:column; gap:6px; }
+        .risk-item { display:flex; align-items:center; gap:10px; padding:6px; background: rgba(59,130,246,0.05); }
+        .risk-color { width:18px; height:18px; flex-shrink:0; }
+        .risk-good { background:#10b981; }
+        .risk-moderate { background:#f59e0b; }
+        .risk-unhealthy-sensitive { background:#f97316; }
+        .risk-unhealthy { background:#ef4444; }
+        .risk-very-unhealthy { background:#7c3aed; }
+        .risk-hazardous { background:#6b21a8; }
+        .risk-label { font-size:12px; font-weight:600; color:#1f2937; flex:1; }
+        .risk-range { font-size:11px; color:#6b7280; font-family:'Courier New', monospace; }
+        .recommendations-list { display:flex; flex-direction:column; gap:8px; }
+        .recommendation-item { background: rgba(16,185,129,0.05); padding:8px; border-left:3px solid #10b981; }
+        .recommendation-title { font-size:12px; font-weight:700; color:#1f2937; margin-bottom:4px; }
+        .recommendation-text { font-size:11px; color:#6b7280; line-height:1.4; }
+        /* Right column content: place image and details side-by-side on narrow heights */
+        .right-inner { display:flex; gap:8px; align-items:start; }
+        .image-wrapper { flex:1; display:flex; align-items:center; justify-content:center; padding:6px; }
+        .image-wrapper img { max-width:100%; height:160px; object-fit:contain; } /* reduced image height */
+        .details-wrapper { flex:1; padding:6px; }
+        .details-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+        .detail-item { background: rgba(245,158,11,0.05); padding:8px; border-left:2px solid #f59e0b; }
+        .detail-label { font-size:11px; color:#6b7280; margin-bottom:4px; }
+        .detail-value { font-size:13px; font-weight:700; color:#1f2937; }
+        /* Activity section compact */
+        .activity-section { background: rgba(59,130,246,0.08); padding:12px; border-left:4px solid #3b82f6; margin-top:8px; }
+        .activity-title { font-size:16px; font-weight:700; color:#1e40af; margin-bottom:8px; }
+        .activity-grid { display:grid; grid-template-columns: repeat(6, 1fr); gap:8px; }
+        .activity-item { background:white; padding:8px; border-top:2px solid #3b82f6; text-align:center; }
+        .activity-icon { font-size:20px; margin-bottom:4px; }
+        .activity-label { font-size:12px; font-weight:600; color:#1f2937; line-height:1.2; }
+        /* Make sure large gaps are removed on smaller content */
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">Personalized Health Recommendations</div>
+
+            <div class="main-grid">
+                <!-- Risk Column -->
+                <div class="column">
+                    <div class="risk-section">
+                        <div class="section-title">🎯 Risk Level Classification</div>
+                        <div class="risk-levels">
+                            <div class="risk-item"><div class="risk-color risk-good"></div><div class="risk-label">Good</div><div class="risk-range">0-50</div></div>
+                            <div class="risk-item"><div class="risk-color risk-moderate"></div><div class="risk-label">Moderate</div><div class="risk-range">51-100</div></div>
+                            <div class="risk-item"><div class="risk-color risk-unhealthy-sensitive"></div><div class="risk-label">Unhealthy for Sensitive Groups</div><div class="risk-range">101-150</div></div>
+                            <div class="risk-item"><div class="risk-color risk-unhealthy"></div><div class="risk-label">Unhealthy</div><div class="risk-range">151-200</div></div>
+                            <div class="risk-item"><div class="risk-color risk-very-unhealthy"></div><div class="risk-label">Very Unhealthy</div><div class="risk-range">201-300</div></div>
+                            <div class="risk-item"><div class="risk-color risk-hazardous"></div><div class="risk-label">Hazardous</div><div class="risk-range">300+</div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations Column -->
+                <div class="column">
+                    <div class="recommendations-section">
+                        <div class="section-title">❤️ Personalized Health Advice</div>
+                        <div class="recommendations-list">
+                            <div class="recommendation-item"><div class="recommendation-title">For Good Air Quality</div><div class="recommendation-text">Ideal for outdoor activities, exercise, and recreation. No precautions needed.</div></div>
+                            <div class="recommendation-item"><div class="recommendation-title">For Sensitive Groups</div><div class="recommendation-text">Reduce prolonged outdoor exertion. Consider N95 masks for vulnerable populations.</div></div>
+                            <div class="recommendation-item"><div class="recommendation-title">For Unhealthy Levels</div><div class="recommendation-text">Avoid outdoor activities. Use air purifiers indoors. Wear N95/P100 masks if outside.</div></div>
+                            <div class="recommendation-item"><div class="recommendation-title">For Hazardous Levels</div><div class="recommendation-text">Stay indoors. Keep windows closed. Use HEPA filters. Seek medical attention if symptoms worsen.</div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Image + Details (side-by-side internally to save vertical space) -->
+                <div class="column">
+                    <div class="right-inner">
+                        <div class="image-wrapper image-container">
+                            <img src="/home/ubuntu/upload/search_images/q2uoyAISkh2Z.png" alt="Risk Assessment Framework">
+                        </div>
+                        <div class="details-wrapper details-section">
+                            <div class="section-title">📊 Current Conditions</div>
+                            <div class="details-grid">
+                                <div class="detail-item"><div class="detail-label">PM2.5 Level</div><div class="detail-value">45 µg/m³</div></div>
+                                <div class="detail-item"><div class="detail-label">PM10 Level</div><div class="detail-value">78 µg/m³</div></div>
+                                <div class="detail-item"><div class="detail-label">Temperature</div><div class="detail-value">22°C</div></div>
+                                <div class="detail-item"><div class="detail-label">Humidity</div><div class="detail-value">65%</div></div>
+                                <div class="detail-item"><div class="detail-label">Wind Speed</div><div class="detail-value">3.2 m/s</div></div>
+                                <div class="detail-item"><div class="detail-label">Visibility</div><div class="detail-value">8 km</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Recommendations (compact) -->
+            <div class="activity-section">
+                <div class="activity-title">💡 Recommended Activities Based on Current AQI</div>
+                <div class="activity-grid">
+                    <div class="activity-item"><div class="activity-icon">🏃</div><div class="activity-label">Outdoor Exercise</div></div>
+                    <div class="activity-item"><div class="activity-icon">🚴</div><div class="activity-label">Cycling</div></div>
+                    <div class="activity-item"><div class="activity-icon">🧘</div><div class="activity-label">Indoor Yoga</div></div>
+                    <div class="activity-item"><div class="activity-icon">🏊</div><div class="activity-label">Swimming</div></div>
+                    <div class="activity-item"><div class="activity-icon">🎮</div><div class="activity-label">Indoor Gaming</div></div>
+                    <div class="activity-item"><div class="activity-icon">📚</div><div class="activity-label">Reading</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

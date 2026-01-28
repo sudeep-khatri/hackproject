@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Problem</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px; /* keep as required */
+            background: linear-gradient(135deg, #ffffff 0%, #fef3f2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px; /* do not change */
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 40px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 12px; /* reduced to save vertical space */
+        }
+        .problem-statement {
+            font-size: 18px;
+            color: #4b5563;
+            line-height: 1.6;
+            margin-bottom: 12px; /* reduced */
+            background: rgba(59, 130, 246, 0.08);
+            padding: 12px; /* reduced */
+            border-left: 4px solid #3b82f6;
+        }
+        .challenges-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px; /* reduced */
+            margin-bottom: 12px; /* reduced */
+        }
+        .challenge-card {
+            background: white;
+            padding: 12px; /* reduced */
+            border-top: 4px solid #ef4444;
+        }
+        .challenge-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+        .challenge-text {
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.4;
+        }
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px; /* reduced */
+        }
+        .stat-box {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            color: white;
+            padding: 12px; /* reduced */
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">Why Nepal Needs Air Quality Monitoring</div>
+            <div class="problem-statement">
+                During winter, Kathmandu and other cities face hazardous air quality. People lack simple tools for real-time AQI, short-term forecasts, and personalized health advice.
+            </div>
+            <div class="challenges-grid">
+                <div class="challenge-card">
+                    <div class="challenge-title">❌ Fragmented Solutions</div>
+                    <div class="challenge-text">Users must consult multiple sources to get a full picture.</div>
+                </div>
+                <div class="challenge-card">
+                    <div class="challenge-title">❌ Lack of Personalization</div>
+                    <div class="challenge-text">Information rarely accounts for individual health risks.</div>
+                </div>
+                <div class="challenge-card">
+                    <div class="challenge-title">❌ Limited Predictions</div>
+                    <div class="challenge-text">Few platforms provide reliable short-term forecasts.</div>
+                </div>
+                <div class="challenge-card">
+                    <div class="challenge-title">❌ No Community Insights</div>
+                    <div class="challenge-text">There is little crowdsourced, local pollution reporting.</div>
+                </div>
+            </div>
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="stat-number">300+</div>
+                    <div class="stat-label">Winter AQI in Kathmandu</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">7M</div>
+                    <div class="stat-label">Deaths annually from air pollution</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">90%</div>
+                    <div class="stat-label">Population exposed to unsafe air</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

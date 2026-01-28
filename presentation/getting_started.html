@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Start Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px; /* keep as required */
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px; /* do not shrink title top padding */
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 24px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #6b7280;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        /* Steps Container: refreshed layout to reduce vertical rows */
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 columns to reduce rows */
+            gap: 8px; /* slightly smaller gap */
+            margin-bottom: 8px; /* smaller bottom margin */
+        }
+        .step-card {
+            display: grid;
+            grid-template-columns: 44px 1fr;
+            gap: 8px;
+            background: white;
+            padding: 6px; /* reduced padding */
+            border-top: 4px solid #3b82f6;
+        }
+        .step-card.step-2 { border-top-color: #8b5cf6; }
+        .step-card.step-3 { border-top-color: #10b981; }
+        .step-card.step-4 { border-top-color: #f59e0b; }
+        .step-card.step-5 { border-top-color: #ef4444; }
+        .step-number {
+            width: 44px;
+            height: 44px;
+            background: #3b82f6;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        .step-card.step-2 .step-number { background: #8b5cf6; }
+        .step-card.step-3 .step-number { background: #10b981; }
+        .step-card.step-4 .step-number { background: #f59e0b; }
+        .step-card.step-5 .step-number { background: #ef4444; }
+        .step-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px; /* reduced gap */
+        }
+        .step-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        .step-description {
+            font-size: 12px;
+            color: #6b7280;
+            line-height: 1.4;
+        }
+        .step-command {
+            background: #1f2937;
+            color: #10b981;
+            padding: 4px; /* reduced padding */
+            border-top: 2px solid #3b82f6;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 11px; /* do not shrink font sizes */
+            line-height: 1.4;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .step-card.step-2 .step-command { border-top-color: #8b5cf6; }
+        .step-card.step-3 .step-command { border-top-color: #10b981; }
+        .step-card.step-4 .step-command { border-top-color: #f59e0b; }
+        .step-card.step-5 .step-command { border-top-color: #ef4444; }
+        .step-outcome {
+            font-size: 11px;
+            color: #6b7280;
+            display: flex;
+            gap: 6px;
+            line-height: 1.3;
+        }
+        .outcome-bullet {
+            color: #3b82f6;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .step-card.step-2 .outcome-bullet { color: #8b5cf6; }
+        .step-card.step-3 .outcome-bullet { color: #10b981; }
+        .step-card.step-4 .outcome-bullet { color: #f59e0b; }
+        .step-card.step-5 .outcome-bullet { color: #ef4444; }
+        /* final step no longer spans all columns in the refreshed grid */
+        .step-card.step-5 { grid-column: auto; }
+        /* Access & Verification Section: compacted */
+        .access-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px; /* smaller gap */
+            margin-bottom: 6px;
+        }
+        .access-card {
+            background: white;
+            padding: 6px; /* reduced padding */
+            border-top: 4px solid #3b82f6;
+        }
+        .access-card.verification { border-top-color: #10b981; }
+        .access-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 4px; /* reduced space */
+        }
+        .access-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .access-item {
+            font-size: 12px;
+            color: #6b7280;
+            display: flex;
+            gap: 8px;
+            line-height: 1.3;
+        }
+        .access-bullet {
+            color: #3b82f6;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .verification-item {
+            background: rgba(16, 185, 129, 0.05);
+            padding: 4px; /* reduced padding */
+            border-top: 2px solid #10b981;
+            font-size: 11px;
+            color: #6b7280;
+            display: flex;
+            gap: 6px;
+            line-height: 1.2;
+        }
+        .verification-bullet {
+            color: #10b981;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        /* Troubleshooting: more compact */
+        .troubleshooting-section {
+            background: rgba(239, 68, 68, 0.08);
+            padding: 6px; /* reduced padding */
+            border-top: 4px solid #ef4444;
+        }
+        .troubleshooting-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #7f1d1d;
+            margin-bottom: 6px;
+        }
+        .troubleshooting-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        .troubleshooting-item {
+            background: white;
+            padding: 4px; /* reduced padding */
+            border-top: 2px solid #ef4444;
+        }
+        .issue-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+        .issue-solution {
+            font-size: 10px;
+            color: #6b7280;
+            line-height: 1.2;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">Quick Start Guide</div>
+            <div class="subtitle">Get the Air Quality Predictor running in 5 minutes</div>
+            
+            <!-- Five Sequential Steps in refreshed three-column layout -->
+            <div class="steps-container">
+                <div class="step-card step-1">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">Clone Repository</div>
+                        <div class="step-description">Get the source code from GitHub</div>
+                        <div class="step-command">git clone https://github.com/yourusername/air-quality-predictor-nepal.git
+cd air-quality-predictor-nepal</div>
+                        <div class="step-outcome"><span class="outcome-bullet">✓</span><span>Project directory created</span></div>
+                    </div>
+                </div>
+                <div class="step-card step-2">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">Install Dependencies</div>
+                        <div class="step-description">Install Node.js and Python packages</div>
+                        <div class="step-command">pnpm install
+pip install -r ml/requirements.txt</div>
+                        <div class="step-outcome"><span class="outcome-bullet">✓</span><span>Dependencies installed</span></div>
+                    </div>
+                </div>
+
+                <div class="step-card step-3">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">Setup Database</div>
+                        <div class="step-description">Create schema and run migrations</div>
+                        <div class="step-command">pnpm db:push</div>
+                        <div class="step-outcome"><span class="outcome-bullet">✓</span><span>Tables created</span></div>
+                    </div>
+                </div>
+
+                <div class="step-card step-4">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">Train ML Model</div>
+                        <div class="step-description">Train AQI model with historical data</div>
+                        <div class="step-command">python ml/train.py</div>
+                        <div class="step-outcome"><span class="outcome-bullet">✓</span><span>Model saved to ml/models</span></div>
+                    </div>
+                </div>
+
+                <div class="step-card step-5">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <div class="step-title">Start Development Server</div>
+                        <div class="step-description">Launch backend & frontend servers</div>
+                        <div class="step-command">pnpm dev</div>
+                        <div class="step-outcome"><span class="outcome-bullet">✓</span><span>Open http://localhost:3000</span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Access & Verification (compact) -->
+            <div class="access-section">
+                <div class="access-card">
+                    <div class="access-title">🌐 Access the Application</div>
+                    <div class="access-content">
+                        <div class="access-item"><span class="access-bullet">•</span><span>Frontend: http://localhost:3000</span></div>
+                        <div class="access-item"><span class="access-bullet">•</span><span>API: /api/trpc</span></div>
+                    </div>
+                </div>
+                <div class="access-card verification">
+                    <div class="access-title">✅ Verification Checklist</div>
+                    <div class="access-content">
+                        <div class="verification-item"><span class="verification-bullet">✓</span><span>Dashboard loads with AQI</span></div>
+                        <div class="verification-item"><span class="verification-bullet">✓</span><span>Prediction chart displays</span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Troubleshooting (compact) -->
+            <div class="troubleshooting-section">
+                <div class="troubleshooting-title">🔧 Common Issues & Solutions</div>
+                <div class="troubleshooting-grid">
+                    <div class="troubleshooting-item">
+                        <div class="issue-label">Port 3000 in use</div>
+                        <div class="issue-solution">lsof -ti:3000 | xargs kill -9</div>
+                    </div>
+                    <div class="troubleshooting-item">
+                        <div class="issue-label">DB connection error</div>
+                        <div class="issue-solution">Check DATABASE_URL and DB service</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

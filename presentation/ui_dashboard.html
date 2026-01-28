@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Monitoring Interface</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px; /* keep as required */
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px; /* NEVER change this */
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 24px; /* slightly reduced horizontal padding */
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 12px; /* reduced spacing under title */
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px; /* reduced gap */
+            margin-bottom: 12px; /* reduced bottom margin */
+        }
+        .aqi-panel, .weather-panel, .pollutants-section, .chart-panel, .health-advice-panel {
+            background: white;
+            padding: 12px; /* reduced padding to save vertical space */
+            border-top-width: 4px;
+        }
+        .aqi-panel { border-top-color: #3b82f6; }
+        .aqi-display {
+            display: flex;
+            align-items: center;
+            gap: 12px; /* reduced gap */
+            margin-bottom: 8px;
+        }
+        .aqi-value {
+            font-size: 72px;
+            font-weight: 800;
+            color: #f59e0b;
+            min-width: 120px;
+            line-height: 1;
+        }
+        .aqi-status { display: flex; flex-direction: column; gap: 4px; }
+        .aqi-label { font-size: 14px; color: #6b7280; font-weight: 600; }
+        .aqi-category { font-size: 20px; font-weight: 700; color: #f59e0b; }
+        .aqi-description { font-size: 12px; color: #6b7280; }
+        .city-selector {
+            background: rgba(59, 130, 246, 0.08);
+            padding: 8px; /* reduced */
+            border-left: 3px solid #3b82f6;
+            margin-bottom: 8px;
+        }
+        .selector-label { font-size: 12px; color: #6b7280; margin-bottom: 6px; }
+        .city-list { display: flex; gap: 8px; flex-wrap: wrap; }
+        .city-button { background: white; padding: 6px 12px; border: 1px solid #e5e7eb; border-top: 2px solid #3b82f6; font-size: 12px; font-weight: 600; color: #1f2937; }
+        .city-button.active { background: #3b82f6; color: white; border-color: #3b82f6; }
+        .update-info { font-size: 11px; color: #10b981; display: flex; align-items: center; gap: 4px; margin-top: 6px; }
+        .weather-title { font-size: 16px; font-weight: 700; color: #1f2937; margin-bottom: 8px; }
+        .weather-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 0; }
+        .weather-item { background: rgba(139, 92, 246, 0.08); padding: 8px; border-left: 2px solid #8b5cf6; }
+        .weather-label { font-size: 11px; color: #6b7280; margin-bottom: 4px; }
+        .weather-value { font-size: 18px; font-weight: 700; color: #1f2937; }
+        /* Pollutants: change to horizontal grid to save vertical space */
+        .pollutants-section { border-top-color: #ef4444; margin-bottom: 12px; }
+        .pollutants-title { font-size: 16px; font-weight: 700; color: #1f2937; margin-bottom: 8px; }
+        .pollutants-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .pollutant-item { background: rgba(239, 68, 68, 0.04); padding: 8px; border-left: 2px solid #ef4444; }
+        .pollutant-header { display: flex; justify-content: space-between; margin-bottom: 6px; }
+        .pollutant-name { font-size: 12px; font-weight: 600; color: #1f2937; }
+        .pollutant-value { font-size: 12px; font-weight: 700; color: #ef4444; }
+        .progress-bar { width: 100%; height: 6px; background: #e5e7eb; position: relative; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #10b981 0%, #f59e0b 50%, #ef4444 100%); }
+        /* Bottom area: charts + health advice side-by-side to avoid stacking */
+        .bottom-grid { display: grid; grid-template-columns: 1fr 360px; gap: 12px; align-items: start; }
+        .charts-section { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 0; }
+        .chart-panel { border-top-color: #3b82f6; padding: 12px; }
+        .chart-title { font-size: 14px; font-weight: 700; color: #1f2937; margin-bottom: 8px; }
+        .chart-placeholder { background: rgba(59, 130, 246, 0.05); padding: 8px; border-left: 2px solid #3b82f6; font-size: 12px; color: #6b7280; line-height: 1.4; }
+        .health-advice-panel { border-top-color: #10b981; padding: 12px; }
+        .advice-title { font-size: 14px; font-weight: 700; color: #1f2937; margin-bottom: 8px; }
+        .advice-content { display: grid; grid-template-columns: 1fr; gap: 8px; }
+        .advice-item { background: rgba(16, 185, 129, 0.08); padding: 8px; border-left: 2px solid #10b981; }
+        .advice-label { font-size: 11px; color: #6b7280; margin-bottom: 4px; }
+        .advice-value { font-size: 13px; font-weight: 600; color: #1f2937; }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">Main Monitoring Interface</div>
+            <!-- Top Row: AQI Panel and Weather Panel -->
+            <div class="dashboard-grid">
+                <!-- AQI Display Panel -->
+                <div class="aqi-panel">
+                    <div class="aqi-display">
+                        <div class="aqi-value">142</div>
+                        <div class="aqi-status">
+                            <div class="aqi-label">Current AQI</div>
+                            <div class="aqi-category">Unhealthy</div>
+                            <div class="aqi-description">Sensitive groups affected</div>
+                        </div>
+                    </div>
+                    <div class="city-selector">
+                        <div class="selector-label">📍 Select City:</div>
+                        <div class="city-list">
+                            <div class="city-button active">Kathmandu</div>
+                            <div class="city-button">Pokhara</div>
+                            <div class="city-button">Lalitpur</div>
+                            <div class="city-button">Bhaktapur</div>
+                        </div>
+                    </div>
+                    <div class="update-info">🟢 Live • Updates every 30 seconds</div>
+                </div>
+                <!-- Weather Panel -->
+                <div class="weather-panel">
+                    <div class="weather-title">☁️ Current Weather</div>
+                    <div class="weather-grid">
+                        <div class="weather-item">
+                            <div class="weather-label">Temperature</div>
+                            <div class="weather-value">18°C</div>
+                        </div>
+                        <div class="weather-item">
+                            <div class="weather-label">Humidity</div>
+                            <div class="weather-value">72%</div>
+                        </div>
+                        <div class="weather-item">
+                            <div class="weather-label">Wind Speed</div>
+                            <div class="weather-value">3.2 m/s</div>
+                        </div>
+                        <div class="weather-item">
+                            <div class="weather-label">Pressure</div>
+                            <div class="weather-value">1013 mb</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pollutants Section (now horizontal grid) -->
+            <div class="pollutants-section">
+                <div class="pollutants-title">🔬 Pollutant Levels</div>
+                <div class="pollutants-grid">
+                    <div class="pollutant-item">
+                        <div class="pollutant-header">
+                            <div class="pollutant-name">PM2.5 (Fine Particulates)</div>
+                            <div class="pollutant-value">85 µg/m³</div>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" style="width:68%;"></div></div>
+                    </div>
+                    <div class="pollutant-item">
+                        <div class="pollutant-header">
+                            <div class="pollutant-name">PM10 (Coarse Particulates)</div>
+                            <div class="pollutant-value">120 µg/m³</div>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" style="width:72%;"></div></div>
+                    </div>
+                    <div class="pollutant-item">
+                        <div class="pollutant-header">
+                            <div class="pollutant-name">NO₂ (Nitrogen Dioxide)</div>
+                            <div class="pollutant-value">42 ppb</div>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" style="width:35%;"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom: Charts and Health Advice side-by-side to reduce vertical stacking -->
+            <div class="bottom-grid">
+                <div class="charts-section">
+                    <div class="chart-panel">
+                        <div class="chart-title">📈 7-Day Trend</div>
+                        <div class="chart-placeholder">AQI trend visualization showing daily values: Mon 95, Tue 108, Wed 125, Thu 142, Fri 138, Sat 112, Sun 98. Peak on Thursday with gradual improvement toward weekend.</div>
+                    </div>
+                    <div class="chart-panel">
+                        <div class="chart-title">🤖 24-Hour Prediction</div>
+                        <div class="chart-placeholder">ML-predicted hourly AQI: Morning (6-9am) 110-125, Midday (10am-2pm) 135-145, Afternoon (3-6pm) 140-150, Evening (7-10pm) 120-135. Peak pollution expected 2-4pm.</div>
+                    </div>
+                </div>
+
+                <div class="health-advice-panel">
+                    <div class="advice-title">💡 Personalized Health Advice</div>
+                    <div class="advice-content">
+                        <div class="advice-item">
+                            <div class="advice-label">Risk Level for You</div>
+                            <div class="advice-value">High Risk (Based on profile)</div>
+                        </div>
+                        <div class="advice-item">
+                            <div class="advice-label">Recommendation</div>
+                            <div class="advice-value">Avoid outdoor activities. Wear N95 mask if necessary.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

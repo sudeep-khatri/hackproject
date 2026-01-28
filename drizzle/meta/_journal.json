@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1769498487627,
+      "tag": "0000_overconfident_network",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1769498830848,
+      "tag": "0001_watery_loners",
+      "breakpoints": true
+    }
+  ]
+}

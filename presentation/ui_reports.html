@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pollution Hotspot Mapping</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px; /* must keep */
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px; /* keep upper padding for title */
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 24px; /* slightly reduced horizontal padding */
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 24px;
+        }
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px; /* reduced gap */
+            margin-bottom: 12px; /* reduced bottom margin to save height */
+        }
+        .column-section {
+            background: white;
+            padding: 8px; /* reduced padding */
+            border-top: 4px solid #3b82f6;
+        }
+        .column-section.form { border-top-color: #f59e0b; }
+        .column-section.reports { border-top-color: #3b82f6; }
+        .column-section.stats { border-top-color: #10b981; }
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px; /* reduced */
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-icon { font-size: 18px; }
+        /* Form Section */
+        .form-group { margin-bottom: 8px; }
+        .form-label {
+            font-size: 11px;
+            color: #6b7280;
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: block;
+        }
+        .form-input, .form-select {
+            width: 100%;
+            padding: 6px;
+            font-size: 12px;
+            color: #1f2937;
+            background: rgba(245, 158, 11, 0.05);
+            border-top: 1px solid #f59e0b;
+            border-left: 0;
+            border-right: 0;
+            border-bottom: 0;
+        }
+        .form-textarea {
+            width: 100%;
+            padding: 6px;
+            font-size: 11px;
+            color: #1f2937;
+            background: rgba(245, 158, 11, 0.05);
+            border-top: 1px solid #f59e0b;
+            border-left: 0;
+            border-right: 0;
+            border-bottom: 0;
+            min-height: 48px; /* reduced from 60 */
+            font-family: 'Poppins', sans-serif;
+        }
+        .severity-slider { display: flex; gap: 4px; margin-top: 4px; }
+        .severity-level { flex: 1; padding: 4px; text-align: center; font-size: 10px; font-weight: 600; color: white; }
+        .severity-1 { background: #10b981; }
+        .severity-2 { background: #f59e0b; }
+        .severity-3 { background: #f97316; }
+        .severity-4 { background: #ef4444; }
+        .severity-5 { background: #7c3aed; }
+        .form-button {
+            width: 100%;
+            padding: 8px;
+            background: #f59e0b;
+            color: white;
+            border: 0;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+        /* Reports Section */
+        .reports-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px; /* reduced gap */
+            max-height: 360px; /* reduced from 500 */
+            overflow-y: auto;
+        }
+        .report-card {
+            background: rgba(59, 130, 246, 0.05);
+            padding: 8px; /* reduced padding */
+            border-top: 2px solid #3b82f6;
+        }
+        .report-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .report-location { font-size: 11px; font-weight: 600; color: #1f2937; }
+        .report-severity { display: inline-block; padding: 2px 6px; font-size: 9px; font-weight: 700; color: white; background: #ef4444; }
+        .report-severity.low { background: #10b981; }
+        .report-severity.medium { background: #f59e0b; }
+        .report-severity.high { background: #ef4444; }
+        .report-description { font-size: 10px; color: #6b7280; margin-bottom: 6px; line-height: 1.3; }
+        .report-meta { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: #4b5563; }
+        .report-user { font-weight: 600; }
+        .report-votes { display: flex; gap: 4px; }
+        .vote-badge { padding: 2px 4px; background: rgba(59, 130, 246, 0.1); border-top: 1px solid #3b82f6; }
+        /* Statistics Section */
+        .stats-list { display: flex; flex-direction: column; gap: 8px; }
+        .stat-item { background: rgba(16, 185, 129, 0.05); padding: 8px; border-top: 2px solid #10b981; }
+        .stat-label { font-size: 11px; color: #6b7280; margin-bottom: 4px; }
+        .stat-value { font-size: 18px; font-weight: 800; color: #1f2937; margin-bottom: 4px; }
+        .stat-description { font-size: 10px; color: #6b7280; line-height: 1.3; }
+        .trending-list { display: flex; flex-direction: column; gap: 8px; max-height: 140px; overflow-y: auto; } /* limited height */
+        .trending-item { background: rgba(245, 158, 11, 0.05); padding: 6px; border-top: 1px solid #f59e0b; }
+        .trending-name { font-size: 11px; font-weight: 600; color: #1f2937; margin-bottom: 2px; }
+        .trending-count { font-size: 10px; color: #6b7280; }
+        /* Features Section - compact and inline to save vertical space */
+        .features-section { background: rgba(59, 130, 246, 0.08); padding: 6px; border-top: 4px solid #3b82f6; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .features-title { font-size: 16px; font-weight: 700; color: #1e40af; margin-bottom: 0; }
+        .features-grid { display: flex; gap: 8px; align-items: center; }
+        .feature-box { background: white; padding: 6px; border-top: 2px solid #3b82f6; }
+        .feature-title { font-size: 12px; font-weight: 700; color: #1f2937; margin-bottom: 6px; }
+        .feature-text { font-size: 11px; color: #6b7280; line-height: 1.2; }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">Pollution Hotspot Mapping</div>
+            
+            <div class="main-grid">
+                <!-- Left Column: Submission Form -->
+                <div class="column-section form">
+                    <div class="section-title">
+                        <span class="section-icon">📝</span>
+                        <span>Submit Report</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">📍 Location</label>
+                        <input type="text" class="form-input" placeholder="Latitude, Longitude" value="27.7172, 85.3240">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">🔍 Pollutant Type</label>
+                        <select class="form-select">
+                            <option>Dust/Smoke</option>
+                            <option>Industrial Emissions</option>
+                            <option>Traffic Exhaust</option>
+                            <option>Construction Dust</option>
+                            <option>Burning Waste</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">⚠️ Severity Level (1-5)</label>
+                        <div class="severity-slider">
+                            <div class="severity-level severity-1">1</div>
+                            <div class="severity-level severity-2">2</div>
+                            <div class="severity-level severity-3">3</div>
+                            <div class="severity-level severity-4">4</div>
+                            <div class="severity-level severity-5">5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">📄 Description</label>
+                        <textarea class="form-textarea" placeholder="Describe the pollution incident...">Visible smoke from nearby construction site affecting visibility</textarea>
+                    </div>
+                    
+                    <button class="form-button">Submit Report</button>
+                </div>
+                
+                <!-- Middle Column: Recent Reports -->
+                <div class="column-section reports">
+                    <div class="section-title">
+                        <span class="section-icon">📍</span>
+                        <span>Recent Reports</span>
+                    </div>
+                    
+                    <div class="reports-list">
+                        <div class="report-card">
+                            <div class="report-header">
+                                <div class="report-location">Kathmandu Valley</div>
+                                <div class="report-severity high">Severity 4</div>
+                            </div>
+                            <div class="report-description">Heavy smoke from construction site near Thamel area affecting air quality</div>
+                            <div class="report-meta">
+                                <div class="report-user">@user_123</div>
+                                <div class="report-votes">
+                                    <div class="vote-badge">👍 12</div>
+                                    <div class="vote-badge">👎 2</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="report-card">
+                            <div class="report-header">
+                                <div class="report-location">Pokhara City</div>
+                                <div class="report-severity medium">Severity 2</div>
+                            </div>
+                            <div class="report-description">Minor dust from road construction, visibility slightly reduced</div>
+                            <div class="report-meta">
+                                <div class="report-user">@reporter_456</div>
+                                <div class="report-votes">
+                                    <div class="vote-badge">👍 5</div>
+                                    <div class="vote-badge">👎 1</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="report-card">
+                            <div class="report-header">
+                                <div class="report-location">Lalitpur District</div>
+                                <div class="report-severity high">Severity 5</div>
+                            </div>
+                            <div class="report-description">Industrial emissions from factory, strong odor and reduced visibility</div>
+                            <div class="report-meta">
+                                <div class="report-user">@community_789</div>
+                                <div class="report-votes">
+                                    <div class="vote-badge">👍 28</div>
+                                    <div class="vote-badge">👎 3</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="report-card">
+                            <div class="report-header">
+                                <div class="report-location">Bhaktapur</div>
+                                <div class="report-severity medium">Severity 3</div>
+                            </div>
+                            <div class="report-description">Traffic congestion causing elevated pollution levels during peak hours</div>
+                            <div class="report-meta">
+                                <div class="report-user">@observer_101</div>
+                                <div class="report-votes">
+                                    <div class="vote-badge">👍 8</div>
+                                    <div class="vote-badge">👎 0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column: Statistics & Trending -->
+                <div class="column-section stats">
+                    <div class="section-title">
+                        <span class="section-icon">📊</span>
+                        <span>Statistics</span>
+                    </div>
+                    
+                    <div class="stats-list">
+                        <div class="stat-item">
+                            <div class="stat-label">Total Reports</div>
+                            <div class="stat-value">247</div>
+                            <div class="stat-description">Community submissions in last 30 days</div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-label">Avg. Severity</div>
+                            <div class="stat-value">3.2</div>
+                            <div class="stat-description">Average severity rating across all reports</div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-label">Active Reporters</div>
+                            <div class="stat-value">89</div>
+                            <div class="stat-description">Community members contributing data</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 8px;">
+                        <div class="section-title" style="margin-bottom: 8px;">
+                            <span class="section-icon">🔥</span>
+                            <span>Trending Hotspots</span>
+                        </div>
+                        <div class="trending-list">
+                            <div class="trending-item">
+                                <div class="trending-name">Kathmandu Valley</div>
+                                <div class="trending-count">45 reports • Avg severity: 3.8</div>
+                            </div>
+                            <div class="trending-item">
+                                <div class="trending-name">Lalitpur District</div>
+                                <div class="trending-count">32 reports • Avg severity: 3.5</div>
+                            </div>
+                            <div class="trending-item">
+                                <div class="trending-name">Bhaktapur Area</div>
+                                <div class="trending-count">28 reports • Avg severity: 3.1</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Features Section (compacted to reduce total height) -->
+            <div class="features-section">
+                <div class="features-title">✨ Community Engagement Features</div>
+                <div class="features-grid">
+                    <div class="feature-box">
+                        <div class="feature-title">Location-Based Filtering</div>
+                        <div class="feature-text">Find reports near you with radius search.</div>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-title">Credibility Voting</div>
+                        <div class="feature-text">Community validates reports quickly.</div>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-title">Heatmap</div>
+                        <div class="feature-text">Density-based visualization of hotspots.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

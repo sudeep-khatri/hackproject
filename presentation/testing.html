@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quality Assurance Approach</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px; /* must keep */
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px; /* keep title top padding */
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 24px; /* shrunk horizontal padding */
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 24px;
+        }
+        /* Main grid: keep two columns but make right column a grid to reduce vertical stacking */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+        /* Left Column: Testing Pyramid */
+        .pyramid-section {
+            background: white;
+            padding: 8px; /* reduced padding */
+            border-top: 4px solid #3b82f6;
+        }
+        .pyramid-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pyramid-icon { font-size: 18px; }
+        .pyramid-levels { display:flex; flex-direction:column; gap:6px; }
+        .pyramid-level { background:white; padding:8px; border-top:3px solid #3b82f6; }
+        .level-name { font-size:13px; font-weight:700; color:#1f2937; margin-bottom:4px; display:flex; justify-content:space-between; align-items:center; }
+        .level-percentage { font-size:12px; font-weight:700; color:#3b82f6; }
+        .level-description { font-size:11px; color:#6b7280; line-height:1.4; }
+        .level-tools { font-size:10px; color:#9ca3af; margin-top:4px; }
+        /* Right Column: make a 2x2 grid to halve vertical space */
+        .details-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .detail-card {
+            background: white;
+            padding: 8px; /* reduced padding */
+            border-top: 3px solid #3b82f6;
+        }
+        .detail-card.unit { border-top-color: #ef4444; }
+        .detail-card.integration { border-top-color: #f59e0b; }
+        .detail-card.component { border-top-color: #3b82f6; }
+        .detail-card.load { border-top-color: #10b981; }
+        .detail-title { font-size:13px; font-weight:700; color:#1f2937; margin-bottom:6px; }
+        .detail-list { display:flex; flex-direction:column; gap:6px; }
+        .detail-item { font-size:11px; color:#6b7280; display:flex; gap:6px; line-height:1.4; }
+        .detail-bullet { color:#3b82f6; font-weight:700; flex-shrink:0; }
+        .detail-card.unit .detail-bullet { color:#ef4444; }
+        .detail-card.integration .detail-bullet { color:#f59e0b; }
+        .detail-card.component .detail-bullet { color:#3b82f6; }
+        .detail-card.load .detail-bullet { color:#10b981; }
+        /* Bottom area: combine coverage and tools into a compact two-column row */
+        .bottom-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .coverage-section {
+            background: rgba(59,130,246,0.08);
+            padding: 10px; /* reduced */
+            border-top: 4px solid #3b82f6;
+        }
+        .coverage-title { font-size:16px; font-weight:700; color:#1e40af; margin-bottom:8px; }
+        .coverage-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; }
+        .coverage-item { background:white; padding:8px; border-top:2px solid #3b82f6; }
+        .coverage-label { font-size:12px; font-weight:700; color:#1f2937; margin-bottom:6px; }
+        .coverage-value { font-size:16px; font-weight:800; color:#3b82f6; margin-bottom:4px; }
+        .coverage-description { font-size:11px; color:#6b7280; line-height:1.3; }
+        .tools-section { background:white; padding:10px; border-top:4px solid #8b5cf6; }
+        .tools-title { font-size:16px; font-weight:700; color:#1f2937; margin-bottom:8px; }
+        .tools-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:8px; }
+        .tool-item { background: rgba(139,92,246,0.05); padding:8px; border-top:2px solid #8b5cf6; }
+        .tool-name { font-size:12px; font-weight:700; color:#1f2937; margin-bottom:4px; }
+        .tool-purpose { font-size:11px; color:#6b7280; line-height:1.3; }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">Quality Assurance Approach</div>
+            <div class="main-grid">
+                <!-- Left: Pyramid -->
+                <div class="pyramid-section">
+                    <div class="pyramid-title"><span class="pyramid-icon">🔺</span><span>Testing Pyramid</span></div>
+                    <div class="pyramid-levels">
+                        <div class="pyramid-level level-1">
+                            <div class="level-name"><span>Load Testing</span><span class="level-percentage">5%</span></div>
+                            <div class="level-description">End-to-end performance testing under high concurrent load</div>
+                            <div class="level-tools">Tools: Apache JMeter, k6</div>
+                        </div>
+                        <div class="pyramid-level level-2">
+                            <div class="level-name"><span>E2E / Component Tests</span><span class="level-percentage">10%</span></div>
+                            <div class="level-description">Full user workflows and React component behavior testing</div>
+                            <div class="level-tools">Tools: Vitest, React Testing Library</div>
+                        </div>
+                        <div class="pyramid-level level-3">
+                            <div class="level-name"><span>Integration Tests</span><span class="level-percentage">25%</span></div>
+                            <div class="level-description">Data flow between components and API endpoints</div>
+                            <div class="level-tools">Tools: Vitest, tRPC testing utilities</div>
+                        </div>
+                        <div class="pyramid-level level-4">
+                            <div class="level-name"><span>Unit Tests</span><span class="level-percentage">60%</span></div>
+                            <div class="level-description">Individual functions, utilities, and business logic</div>
+                            <div class="level-tools">Tools: Vitest, Jest matchers</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Details in 2x2 grid to reduce vertical length -->
+                <div class="details-section">
+                    <div class="detail-card unit">
+                        <div class="detail-title">Unit Tests (Vitest)</div>
+                        <div class="detail-list">
+                            <div class="detail-item"><span class="detail-bullet">•</span><span>Database query helpers: getUserByOpenId, upsertUser</span></div>
+                            <div class="detail-item"><span class="detail-bullet">•</span><span>AQI calculation and risk classification logic</span></div>
+                            <div class="detail-item"><span class="detail-bullet">•</span><span>Health advice generation based on AQI and age</span></div>
+                            <div class="detail-item"><span class="detail-bullet">•</span><span>ML model prediction functions</span></div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card integration">
+                        <div class="detail-title">Integration Tests</div>
+                        <div class="detail-list">
+                            <div class="detail-item"><span class="detail-bullet">•</span><span>tRPC procedure calls with real database context</span></div>
+                            <div class="detail-item"><span class="detail-bullet">•</span><span>OAuth authentication flow and session management</span></div>
+                            <div class="detail-item"><span class="detail-bullet">•</span><span>External API integration (OpenWeatherMap, IQAir)</span></div>
+                            <div class="detail-item"><span class="detail-bullet">•</span><span>Data validation and error handling across layers</span></div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card component">
+                        <div class="detail-title">Component & Security Tests</div>
+                        <div class="detail-list">
+                            <div class="detail-item"><span class="detail-bullet">•</span><span>Dashboard component rendering with mock data</span></div>
+                            <div class="detail-item"><span class="detail-bullet">•</span><span>Authentication security: logout clears cookies properly</span></div>
+                            <div class="detail-item"><span class="detail-bullet">•</span><span>Input validation: Zod schema enforcement</span></div>
+                            <div class="detail-item"><span class="detail-bullet">•</span><span>Protected procedure access control</span></div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card load">
+                        <div class="detail-title">Load & Performance Tests</div>
+                        <div class="detail-list">
+                            <div class="detail-item"><span class="detail-bullet">•</span><span>500 concurrent users accessing dashboard</span></div>
+                            <div class="detail-item"><span class="detail-bullet">•</span><span>API response time under peak load: &lt;200ms</span></div>
+                            <div class="detail-item"><span class="detail-bullet">•</span><span>Database connection pool stress testing</span></div>
+                            <div class="detail-item"><span class="detail-bullet">•</span><span>Memory usage and garbage collection monitoring</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom row: coverage + tools side-by-side to save vertical space -->
+            <div class="bottom-row">
+                <div class="coverage-section">
+                    <div class="coverage-title">📊 Test Coverage &amp; Metrics</div>
+                    <div class="coverage-grid">
+                        <div class="coverage-item">
+                            <div class="coverage-label">Code Coverage</div>
+                            <div class="coverage-value">85%</div>
+                            <div class="coverage-description">Lines of code covered by automated tests. Target: 80%+</div>
+                        </div>
+                        <div class="coverage-item">
+                            <div class="coverage-label">Test Count</div>
+                            <div class="coverage-value">120+</div>
+                            <div class="coverage-description">Total unit, integration, and component tests. Run in &lt;30s</div>
+                        </div>
+                        <div class="coverage-item">
+                            <div class="coverage-label">ML Model Accuracy</div>
+                            <div class="coverage-value">78.6%</div>
+                            <div class="coverage-description">R² score on test set. Validated with cross-validation</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tools-section">
+                    <div class="tools-title">🛠️ Testing Tools &amp; CI/CD Integration</div>
+                    <div class="tools-grid">
+                        <div class="tool-item"><div class="tool-name">Vitest</div><div class="tool-purpose">Fast unit and integration testing framework for Node.js and React</div></div>
+                        <div class="tool-item"><div class="tool-name">React Testing Library</div><div class="tool-purpose">Component testing focusing on user behavior, not implementation</div></div>
+                        <div class="tool-item"><div class="tool-name">GitHub Actions</div><div class="tool-purpose">Automated test execution on every commit and pull request</div></div>
+                        <div class="tool-item"><div class="tool-name">Coverage Reports</div><div class="tool-purpose">Generated and tracked to ensure minimum coverage thresholds</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

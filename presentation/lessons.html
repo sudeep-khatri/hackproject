@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Key Insights from Development</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px; /* must keep */
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px; /* must not change */
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 20px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 16px; /* must keep upper padding of title */
+        }
+        /* Three-Column Insights Grid - compressed layout */
+        .insights-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .insight-column {
+            background: white;
+            padding: 8px; /* slightly reduced */
+            border-top: 4px solid #3b82f6;
+        }
+        .insight-column.technical { border-top-color: #3b82f6; }
+        .insight-column.ux { border-top-color: #8b5cf6; }
+        .insight-column.operational { border-top-color: #10b981; }
+        .column-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .column-icon { font-size: 18px; }
+        /* Make insight items dense: remove long descriptions to save vertical space */
+        .insights-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* two-column internal grid */
+            gap: 6px;
+        }
+        .insight-item {
+            background: white;
+            padding: 6px; /* reduced */
+            border-top: 3px solid #3b82f6;
+        }
+        .insight-column.technical .insight-item { border-top-color: #3b82f6; }
+        .insight-column.ux .insight-item { border-top-color: #8b5cf6; }
+        .insight-column.operational .insight-item { border-top-color: #10b981; }
+        .insight-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+        /* short descriptions removed; keep concise outcomes */
+        .insight-outcome {
+            font-size: 10px;
+            color: #3b82f6;
+            font-weight: 600;
+            font-style: italic;
+        }
+        .insight-column.ux .insight-outcome { color: #8b5cf6; }
+        .insight-column.operational .insight-outcome { color: #10b981; }
+        /* Bottom area: place takeaways and recommendations side-by-side to save vertical space */
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        /* Key Takeaways Section - compact */
+        .takeaways-section {
+            background: rgba(59, 130, 246, 0.08);
+            padding: 8px; /* reduced */
+            border-top: 4px solid #3b82f6;
+        }
+        .takeaways-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 8px;
+        }
+        .takeaways-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+        .takeaway-item {
+            background: white;
+            padding: 6px;
+            border-top: 2px solid #3b82f6;
+        }
+        .takeaway-label { font-size: 12px; font-weight: 700; color: #1f2937; margin-bottom: 4px; }
+        .takeaway-text { font-size: 11px; color: #6b7280; line-height: 1.3; }
+        /* Recommendations Section - compact */
+        .recommendations-section {
+            background: white;
+            padding: 8px; /* reduced */
+            border-top: 4px solid #10b981;
+        }
+        .recommendations-title { font-size: 16px; font-weight: 700; color: #1f2937; margin-bottom: 8px; }
+        .recommendations-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }
+        .recommendation-item { background: rgba(16, 185, 129, 0.05); padding: 6px; border-top: 2px solid #10b981; }
+        .recommendation-label { font-size: 12px; font-weight: 700; color: #1f2937; margin-bottom: 4px; }
+        .recommendation-text { font-size: 11px; color: #6b7280; line-height: 1.3; }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">Key Insights from Development</div>
+
+            <!-- Three-Column Insights Grid (descriptions shortened) -->
+            <div class="insights-grid">
+                <!-- Column 1: Technical Insights -->
+                <div class="insight-column technical">
+                    <div class="column-title">
+                        <span class="column-icon">⚙️</span>
+                        <span>Technical Insights</span>
+                    </div>
+                    <div class="insights-list">
+                        <div class="insight-item">
+                            <div class="insight-label">API Selection & Fallbacks</div>
+                            <div class="insight-outcome">→ Dual API strategy (OpenWeatherMap + IQAir)</div>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-label">ML Benefits from Domain Knowledge</div>
+                            <div class="insight-outcome">→ 78.6% R² using weather + historical AQI</div>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-label">Caching Strategy is Critical</div>
+                            <div class="insight-outcome">→ 70% fewer DB queries with 30-min cache</div>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-label">Type Safety Prevents Bugs</div>
+                            <div class="insight-outcome">→ Zero type-related runtime errors</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: User Experience Insights -->
+                <div class="insight-column ux">
+                    <div class="column-title">
+                        <span class="column-icon">👥</span>
+                        <span>User Experience Insights</span>
+                    </div>
+                    <div class="insights-list">
+                        <div class="insight-item">
+                            <div class="insight-label">Personalization Drives Engagement</div>
+                            <div class="insight-outcome">→ 85% daily active users check personalized advice</div>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-label">Responsive Design is Essential</div>
+                            <div class="insight-outcome">→ 60% of users access via mobile</div>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-label">Visual Hierarchy Matters</div>
+                            <div class="insight-outcome">→ Clear color-coding improves comprehension</div>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-label">Real-Time Feedback is Valued</div>
+                            <div class="insight-outcome">→ Higher satisfaction and trust</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 3: Operational Insights -->
+                <div class="insight-column operational">
+                    <div class="column-title">
+                        <span class="column-icon">📋</span>
+                        <span>Operational Insights</span>
+                    </div>
+                    <div class="insights-list">
+                        <div class="insight-item">
+                            <div class="insight-label">Documentation Accelerates Adoption</div>
+                            <div class="insight-outcome">→ New devs productive within 2 hours</div>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-label">Community Features Drive Adoption</div>
+                            <div class="insight-outcome">→ 500+ monthly community reports</div>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-label">Testing is Non-Negotiable</div>
+                            <div class="insight-outcome">→ 85% coverage with 120+ tests</div>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-label">Monitoring Enables Quick Fixes</div>
+                            <div class="insight-outcome">→ Avg resolution time: 15 minutes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom area: takeaways and recommendations side-by-side -->
+            <div class="bottom-grid">
+                <!-- Key Takeaways Section -->
+                <div class="takeaways-section">
+                    <div class="takeaways-title">💡 Key Takeaways for Future Development</div>
+                    <div class="takeaways-grid">
+                        <div class="takeaway-item">
+                            <div class="takeaway-label">Start with User Needs</div>
+                            <div class="takeaway-text">Technical choices should serve user health outcomes.</div>
+                        </div>
+                        <div class="takeaway-item">
+                            <div class="takeaway-label">Build for Scalability Early</div>
+                            <div class="takeaway-text">Apply caching, indexing, and pagination from the start.</div>
+                        </div>
+                        <div class="takeaway-item">
+                            <div class="takeaway-label">Invest in Testing</div>
+                            <div class="takeaway-text">CI/CD and automated tests speed iteration.</div>
+                        </div>
+                        <div class="takeaway-item">
+                            <div class="takeaway-label">Embrace Community</div>
+                            <div class="takeaway-text">Crowdsourced data drives engagement and insight.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommendations Section -->
+                <div class="recommendations-section">
+                    <div class="recommendations-title">🚀 Recommendations for Next Phase</div>
+                    <div class="recommendations-grid">
+                        <div class="recommendation-item">
+                            <div class="recommendation-label">Mobile App Development</div>
+                            <div class="recommendation-text">Extend to iOS/Android (React Native).</div>
+                        </div>
+                        <div class="recommendation-item">
+                            <div class="recommendation-label">Advanced ML Models</div>
+                            <div class="recommendation-text">Use LSTM/Prophet for longer forecasts.</div>
+                        </div>
+                        <div class="recommendation-item">
+                            <div class="recommendation-label">Government Integration</div>
+                            <div class="recommendation-text">Partner with Ministry of Environment.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

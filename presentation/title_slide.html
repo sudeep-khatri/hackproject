@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Quality + Health Risk Predictor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .left-content {
+            padding-left: 60px;
+            padding-right: 40px;
+        }
+        
+        .title {
+            font-size: 56px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .subtitle {
+            font-size: 24px;
+            color: #3b82f6;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        
+        .description {
+            font-size: 16px;
+            color: #4b5563;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+        
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            color: #374151;
+        }
+        
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .right-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-right: 60px;
+        }
+        
+        .dashboard-image {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="left-content">
+            <div class="title">Air Quality + Health Risk Predictor</div>
+            <div class="subtitle">Real-time monitoring and ML predictions for Nepal</div>
+            <div class="description">
+                A full-stack web application combining real-time air quality monitoring, machine learning predictions, and personalized health advice to help Nepali citizens make informed decisions about outdoor activities and health precautions.
+            </div>
+            <div class="features-list">
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <span>Real-time AQI monitoring for 10+ Nepal cities</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <span>24-hour predictions with 78.6% accuracy</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <span>Personalized health advice and alerts</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <span>Community pollution reporting and mapping</span>
+                </div>
+            </div>
+        </div>
+        <div class="right-content">
+            <img src="/home/ubuntu/upload/search_images/8En7qzQin8Wu.png" alt="Dashboard Interface" class="dashboard-image">
+        </div>
+    </div>
+</body>
+</html>

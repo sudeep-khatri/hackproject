@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publishing to Production</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px; /* keep as required */
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px; /* do not change */
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 24px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 12px; /* reduced from 24 to save vertical space */
+        }
+        /* Compact layout: 3 columns to reduce vertical space */
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px; /* reduced from 12 */
+            margin-bottom: 8px; /* reduced from 12 */
+        }
+        .step-card {
+            background: white;
+            padding: 8px; /* reduced from 12 */
+            border-top: 4px solid #3b82f6;
+        }
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px; /* reduced from 8 */
+        }
+        .step-number {
+            width: 36px;
+            height: 36px;
+            background: #3b82f6;
+            color: white;
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .step-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        .step-description {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 6px; /* reduced from 8 */
+            line-height: 1.5;
+        }
+        .step-details {
+            background: rgba(59, 130, 246, 0.05);
+            padding: 6px; /* reduced from 8 */
+            border-top: 2px solid #3b82f6;
+        }
+        .detail-item {
+            font-size: 11px;
+            color: #6b7280;
+            margin-bottom: 4px; /* reduced from 6 */
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .detail-bullet {
+            color: #3b82f6;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .detail-text {
+            flex: 1;
+            line-height: 1.4;
+        }
+        .step-card:nth-child(odd) .step-number { background: #3b82f6; }
+        .step-card:nth-child(even) .step-number { background: #8b5cf6; }
+        .step-card:nth-child(even) { border-top-color: #8b5cf6; }
+        .step-card:nth-child(even) .step-details {
+            background: rgba(139, 92, 246, 0.05);
+            border-top-color: #8b5cf6;
+        }
+        .step-card:nth-child(even) .detail-bullet { color: #8b5cf6; }
+
+        .considerations-section {
+            background: rgba(59, 130, 246, 0.08);
+            padding: 8px; /* reduced from 12 */
+            border-top: 4px solid #3b82f6;
+            margin-bottom: 8px; /* reduced from 12 */
+        }
+        .considerations-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 8px; /* reduced slightly */
+        }
+        .considerations-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px; /* reduced from 8 */
+        }
+        .consideration-item {
+            background: white;
+            padding: 6px; /* reduced from 8 */
+            border-top: 2px solid #3b82f6;
+        }
+        .consideration-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 6px;
+        }
+        .consideration-text {
+            font-size: 11px;
+            color: #6b7280;
+            line-height: 1.4;
+        }
+        .success-section {
+            background: white;
+            padding: 8px; /* reduced from 12 */
+            border-top: 4px solid #10b981;
+        }
+        .success-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px; /* reduced */
+        }
+        .success-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px; /* reduced from 8 */
+        }
+        .success-item {
+            background: rgba(16, 185, 129, 0.05);
+            padding: 6px; /* reduced from 8 */
+            border-top: 2px solid #10b981;
+            text-align: center;
+        }
+        .success-icon { font-size: 20px; margin-bottom: 4px; }
+        .success-text { font-size: 11px; font-weight: 600; color: #1f2937; line-height: 1.3; }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">Publishing to Production</div>
+
+            <!-- Six-Step Deployment Process (3x2 Grid compacted) -->
+            <div class="steps-container">
+                <!-- Step 1: Create Checkpoint -->
+                <div class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Create Checkpoint</div>
+                    </div>
+                    <div class="step-description">Save your project state before publishing to enable rollback.</div>
+                    <div class="step-details">
+                        <div class="detail-item">
+                            <span class="detail-bullet">•</span>
+                            <span class="detail-text">Use webdev_save_checkpoint to snapshot code</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-bullet">•</span>
+                            <span class="detail-text">Provide a descriptive message (e.g., "v1.0")</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Click Publish -->
+                <div class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Click Publish Button</div>
+                    </div>
+                    <div class="step-description">Access the Management UI and initiate deployment.</div>
+                    <div class="step-details">
+                        <div class="detail-item">
+                            <span class="detail-bullet">•</span>
+                            <span class="detail-text">Open Management UI (dashboard)</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-bullet">•</span>
+                            <span class="detail-text">Locate Publish button after checkpoint</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Configure Domain -->
+                <div class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Configure Custom Domain</div>
+                    </div>
+                    <div class="step-description">Set up your custom domain or use auto-generated Manus domain.</div>
+                    <div class="step-details">
+                        <div class="detail-item">
+                            <span class="detail-bullet">•</span>
+                            <span class="detail-text">Settings → Domains panel</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-bullet">•</span>
+                            <span class="detail-text">Use auto domain or bind existing one</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Enable SSL/TLS -->
+                <div class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">4</div>
+                        <div class="step-title">SSL/TLS Certificates</div>
+                    </div>
+                    <div class="step-description">HTTPS is auto-configured with valid certificates.</div>
+                    <div class="step-details">
+                        <div class="detail-item">
+                            <span class="detail-bullet">•</span>
+                            <span class="detail-text">Manus provisions Let's Encrypt certificates</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-bullet">•</span>
+                            <span class="detail-text">Certificates renew automatically</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5: Environment Variables -->
+                <div class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">5</div>
+                        <div class="step-title">Set Environment Variables</div>
+                    </div>
+                    <div class="step-description">Configure secrets and API keys for production.</div>
+                    <div class="step-details">
+                        <div class="detail-item">
+                            <span class="detail-bullet">•</span>
+                            <span class="detail-text">Settings → Secrets panel</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-bullet">•</span>
+                            <span class="detail-text">Add API keys and verify DATABASE_URL, JWT_SECRET</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 6: Monitor Logs -->
+                <div class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">6</div>
+                        <div class="step-title">Monitor Logs</div>
+                    </div>
+                    <div class="step-description">Verify deployment success and application health.</div>
+                    <div class="step-details">
+                        <div class="detail-item">
+                            <span class="detail-bullet">•</span>
+                            <span class="detail-text">Check Dashboard for deployment status</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-bullet">•</span>
+                            <span class="detail-text">Review logs for errors and test the app</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Considerations (compact) -->
+            <div class="considerations-section">
+                <div class="considerations-title">⚠️ Important Considerations</div>
+                <div class="considerations-grid">
+                    <div class="consideration-item">
+                        <div class="consideration-label">Database Migrations</div>
+                        <div class="consideration-text">Run pnpm db:push before publishing to update schema.</div>
+                    </div>
+                    <div class="consideration-item">
+                        <div class="consideration-label">ML Model Deployment</div>
+                        <div class="consideration-text">Include trained model files in checkpoint for jobs.</div>
+                    </div>
+                    <div class="consideration-item">
+                        <div class="consideration-label">API Rate Limits</div>
+                        <div class="consideration-text">Monitor external API usage to avoid limits.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Criteria (compact) -->
+            <div class="success-section">
+                <div class="success-title">✅ Deployment Success Criteria</div>
+                <div class="success-grid">
+                    <div class="success-item">
+                        <div class="success-icon">🌐</div>
+                        <div class="success-text">Application accessible via domain</div>
+                    </div>
+                    <div class="success-item">
+                        <div class="success-icon">🔒</div>
+                        <div class="success-text">HTTPS with valid certificate</div>
+                    </div>
+                    <div class="success-item">
+                        <div class="success-icon">📊</div>
+                        <div class="success-text">Dashboard loads and shows AQI</div>
+                    </div>
+                    <div class="success-item">
+                        <div class="success-icon">⚡</div>
+                        <div class="success-text">API endpoints respond without errors</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

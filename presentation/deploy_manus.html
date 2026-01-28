@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manus Hosting Infrastructure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px; /* keep as required */
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px; /* must not change */
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 22px; /* slightly reduced */
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 24px;
+        }
+        .infrastructure-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px; /* tightened */
+            margin-bottom: 8px; /* tightened */
+        }
+        .infra-section {
+            background: white;
+            padding: 8px; /* reduced */
+            border-top: 4px solid #3b82f6;
+        }
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .component-list, .features-list, .architecture-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px; /* reduced gap */
+        }
+        .component-item, .feature-item, .architecture-item {
+            background: rgba(59, 130, 246, 0.05);
+            padding: 6px; /* reduced padding */
+            border-top: 2px solid #3b82f6;
+        }
+        .feature-item { background: rgba(16,185,129,0.05); border-top-color:#10b981; }
+        .architecture-item { background: rgba(139,92,246,0.05); border-top-color:#8b5cf6; }
+        .component-name, .feature-name, .architecture-name {
+            font-size: 12px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+        .component-description, .feature-benefit, .architecture-detail {
+            font-size: 11px;
+            color: #6b7280;
+            line-height: 1.4;
+        }
+        .deployment-flow-section {
+            background: rgba(59, 130, 246, 0.08);
+            padding: 10px; /* reduced */
+            border-top: 4px solid #3b82f6;
+            margin-bottom: 8px; /* tightened */
+        }
+        .flow-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 8px;
+        }
+        .flow-diagram {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px; /* reduced */
+            align-items: center;
+        }
+        .flow-stage {
+            background: white;
+            padding: 6px; /* reduced */
+            border-top: 2px solid #3b82f6;
+            text-align: center;
+        }
+        .stage-name { font-size: 12px; font-weight: 600; color: #1f2937; margin-bottom: 4px; }
+        .stage-detail { font-size: 10px; color: #6b7280; line-height: 1.3; }
+        .flow-arrow { text-align: center; font-size: 16px; color: #3b82f6; font-weight: 700; }
+        .benefits-section { background: white; padding: 8px; border-top: 4px solid #10b981; }
+        .benefits-title { font-size: 16px; font-weight: 700; color: #1f2937; margin-bottom: 8px; }
+        .benefits-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .benefit-item { background: rgba(16, 185, 129, 0.05); padding: 6px; border-top: 2px solid #10b981; }
+        .benefit-icon { font-size: 16px; margin-bottom: 6px; }
+        .benefit-text { font-size: 12px; font-weight: 600; color: #1f2937; line-height: 1.3; }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">Manus Hosting Infrastructure</div>
+            <div class="infrastructure-grid">
+                <div class="infra-section">
+                    <div class="section-title">
+                        <span class="section-icon">🏗️</span>
+                        <span>Hosting Components</span>
+                    </div>
+                    <div class="component-list">
+                        <div class="component-item">
+                            <div class="component-name">Built-in Hosting</div>
+                            <div class="component-description">Managed hosting with automatic scaling and high availability</div>
+                        </div>
+                        <div class="component-item">
+                            <div class="component-name">Frontend CDN</div>
+                            <div class="component-description">Global CDN with aggressive caching for static assets</div>
+                        </div>
+                        <div class="component-item">
+                            <div class="component-name">Serverless Backend</div>
+                            <div class="component-description">Express.js on serverless containers with auto-scaling</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="infra-section features-section">
+                    <div class="section-title">
+                        <span class="section-icon">⚙️</span>
+                        <span>Infrastructure Features</span>
+                    </div>
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <div class="feature-name">Automatic SSL/TLS</div>
+                            <div class="feature-benefit">HTTPS by default with automatic certificate renewal</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-name">Custom Domain Support</div>
+                            <div class="feature-benefit">One-click domain binding and DNS management</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-name">Caching Layer</div>
+                            <div class="feature-benefit">AQI data caching reduces database load</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="infra-section architecture-section">
+                    <div class="section-title">
+                        <span class="section-icon">🔧</span>
+                        <span>Service Architecture</span>
+                    </div>
+                    <div class="architecture-list">
+                        <div class="architecture-item">
+                            <div class="architecture-name">Frontend Deployment</div>
+                            <div class="architecture-detail">React app built with Vite, deployed to CDN</div>
+                        </div>
+                        <div class="architecture-item">
+                            <div class="architecture-name">API Gateway</div>
+                            <div class="architecture-detail">tRPC endpoints for type-safe RPC</div>
+                        </div>
+                        <div class="architecture-item">
+                            <div class="architecture-name">Backend Services</div>
+                            <div class="architecture-detail">Express.js handling auth and business logic</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="deployment-flow-section">
+                <div class="flow-title">📊 Deployment Pipeline</div>
+                <div class="flow-diagram">
+                    <div class="flow-stage">
+                        <div class="stage-name">Code Commit</div>
+                        <div class="stage-detail">Push to repository</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-stage">
+                        <div class="stage-name">Build</div>
+                        <div class="stage-detail">Vite + esbuild</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-stage">
+                        <div class="stage-name">Test</div>
+                        <div class="stage-detail">Vitest suite</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-stage">
+                        <div class="stage-name">Deploy</div>
+                        <div class="stage-detail">Manus platform</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-stage">
+                        <div class="stage-name">Live</div>
+                        <div class="stage-detail">Production ready</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="benefits-section">
+                <div class="benefits-title">✨ Deployment Benefits &amp; Readiness</div>
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">⚡</div>
+                        <div class="benefit-text">Zero Configuration: Deploy with one click</div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🔒</div>
+                        <div class="benefit-text">Security Built-in: SSL/TLS and encryption</div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">📈</div>
+                        <div class="benefit-text">Auto-Scaling: Handles traffic spikes</div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">💰</div>
+                        <div class="benefit-text">Cost Efficient: Pay only for resources used</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Achievements</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px;
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 40px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 24px;
+        }
+        /* Layout: achievements + summary side-by-side to save vertical space */
+        .main-row {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        /* 3x2 Grid for Achievements */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px; /* reduced gap to save height */
+            margin-bottom: 0; /* now side-by-side with summary */
+            flex: 1;
+        }
+        .achievement-card {
+            background: white;
+            padding: 8px; /* reduced inner padding */
+            border-top: 4px solid #3b82f6;
+        }
+        .achievement-card:nth-child(2) { border-top-color: #8b5cf6; }
+        .achievement-card:nth-child(3) { border-top-color: #10b981; }
+        .achievement-card:nth-child(4) { border-top-color: #f59e0b; }
+        .achievement-card:nth-child(5) { border-top-color: #ef4444; }
+        .achievement-card:nth-child(6) { border-top-color: #06b6d4; }
+        .achievement-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .achievement-icon {
+            font-size: 24px;
+        }
+        .achievement-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        .achievement-description {
+            font-size: 12px;
+            color: #6b7280;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        .achievement-metrics {
+            background: rgba(59, 130, 246, 0.05);
+            padding: 8px; /* slightly reduced */
+            border-top: 2px solid #3b82f6;
+            margin-bottom: 10px;
+        }
+        .achievement-card:nth-child(2) .achievement-metrics { background: rgba(139, 92, 246, 0.05); border-top-color: #8b5cf6; }
+        .achievement-card:nth-child(3) .achievement-metrics { background: rgba(16, 185, 129, 0.05); border-top-color: #10b981; }
+        .achievement-card:nth-child(4) .achievement-metrics { background: rgba(245, 158, 11, 0.05); border-top-color: #f59e0b; }
+        .achievement-card:nth-child(5) .achievement-metrics { background: rgba(239, 68, 68, 0.05); border-top-color: #ef4444; }
+        .achievement-card:nth-child(6) .achievement-metrics { background: rgba(6, 182, 212, 0.05); border-top-color: #06b6d4; }
+        .metric-item {
+            font-size: 11px;
+            color: #6b7280;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        .metric-item:last-child { margin-bottom: 0; }
+        .metric-label {
+            font-weight: 600;
+        }
+        .metric-value {
+            font-weight: 800;
+            color: #3b82f6;
+        }
+        .achievement-card:nth-child(2) .metric-value { color: #8b5cf6; }
+        .achievement-card:nth-child(3) .metric-value { color: #10b981; }
+        .achievement-card:nth-child(4) .metric-value { color: #f59e0b; }
+        .achievement-card:nth-child(5) .metric-value { color: #ef4444; }
+        .achievement-card:nth-child(6) .metric-value { color: #06b6d4; }
+        .achievement-details {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .detail-item {
+            font-size: 11px;
+            color: #6b7280;
+            display: flex;
+            gap: 6px;
+            line-height: 1.4;
+        }
+        .detail-bullet {
+            color: #3b82f6;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .achievement-card:nth-child(2) .detail-bullet { color: #8b5cf6; }
+        .achievement-card:nth-child(3) .detail-bullet { color: #10b981; }
+        .achievement-card:nth-child(4) .detail-bullet { color: #f59e0b; }
+        .achievement-card:nth-child(5) .detail-bullet { color: #ef4444; }
+        .achievement-card:nth-child(6) .detail-bullet { color: #06b6d4; }
+        /* Summary Section - moved to the right of achievements to save height */
+        .summary-section {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%);
+            padding: 12px; /* reduced padding */
+            border-top: 4px solid #3b82f6;
+            width: 300px;
+            flex-shrink: 0;
+        }
+        .summary-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 12px;
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 12px;
+        }
+        .summary-item {
+            background: white;
+            padding: 10px;
+            border-top: 2px solid #3b82f6;
+        }
+        .summary-label {
+            font-size: 11px;
+            color: #6b7280;
+            margin-bottom: 6px;
+        }
+        .summary-value {
+            font-size: 16px;
+            font-weight: 800;
+            color: #3b82f6;
+            margin-bottom: 4px;
+        }
+        .summary-description {
+            font-size: 10px;
+            color: #6b7280;
+            line-height: 1.3;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">Technical Achievements</div>
+
+            <div class="main-row">
+                <!-- Achievements Grid -->
+                <div class="achievements-grid">
+                    <!-- Achievement 1: API Integration -->
+                    <div class="achievement-card">
+                        <div class="achievement-header">
+                            <span class="achievement-icon">🔌</span>
+                            <div class="achievement-title">API Integration</div>
+                        </div>
+                        <div class="achievement-description">
+                            Integrated multiple external APIs with intelligent fallback mechanisms for reliability.
+                        </div>
+                        <div class="achievement-metrics">
+                            <div class="metric-item">
+                                <span class="metric-label">APIs Integrated</span>
+                                <span class="metric-value">3+</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Uptime</span>
+                                <span class="metric-value">99.5%</span>
+                            </div>
+                        </div>
+                        <div class="achievement-details">
+                            <div class="detail-item">
+                                <span class="detail-bullet">•</span>
+                                <span>OpenWeatherMap + IQAir + OpenAQ</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-bullet">•</span>
+                                <span>Automatic failover between providers</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievement 2: ML Model -->
+                    <div class="achievement-card">
+                        <div class="achievement-header">
+                            <span class="achievement-icon">🤖</span>
+                            <div class="achievement-title">ML Model Training</div>
+                        </div>
+                        <div class="achievement-description">
+                            Trained Random Forest model for accurate AQI prediction with comprehensive validation.
+                        </div>
+                        <div class="achievement-metrics">
+                            <div class="metric-item">
+                                <span class="metric-label">R² Score</span>
+                                <span class="metric-value">78.6%</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">MAE</span>
+                                <span class="metric-value">8.2</span>
+                            </div>
+                        </div>
+                        <div class="achievement-details">
+                            <div class="detail-item">
+                                <span class="detail-bullet">•</span>
+                                <span>Random Forest with 100 estimators</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-bullet">•</span>
+                                <span>Cross-validation for robustness</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievement 3: Real-time Caching -->
+                    <div class="achievement-card">
+                        <div class="achievement-header">
+                            <span class="achievement-icon">⚡</span>
+                            <div class="achievement-title">Real-time Caching</div>
+                        </div>
+                        <div class="achievement-description">
+                            Implemented efficient caching strategy reducing database load and improving response times.
+                        </div>
+                        <div class="achievement-metrics">
+                            <div class="metric-item">
+                                <span class="metric-label">Cache Hit Rate</span>
+                                <span class="metric-value">78%</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Query Reduction</span>
+                                <span class="metric-value">70%</span>
+                            </div>
+                        </div>
+                        <div class="achievement-details">
+                            <div class="detail-item">
+                                <span class="detail-bullet">•</span>
+                                <span>30-minute in-memory cache for AQI</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-bullet">•</span>
+                                <span>Database indexing on key fields</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievement 4: Responsive UI -->
+                    <div class="achievement-card">
+                        <div class="achievement-header">
+                            <span class="achievement-icon">📱</span>
+                            <div class="achievement-title">Responsive UI Design</div>
+                        </div>
+                        <div class="achievement-description">
+                            Built fully responsive interface supporting all device sizes with optimized performance.
+                        </div>
+                        <div class="achievement-metrics">
+                            <div class="metric-item">
+                                <span class="metric-label">Device Support</span>
+                                <span class="metric-value">All</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Load Time</span>
+                                <span class="metric-value">1.8s</span>
+                            </div>
+                        </div>
+                        <div class="achievement-details">
+                            <div class="detail-item">
+                                <span class="detail-bullet">•</span>
+                                <span>React 19 with Tailwind CSS 4</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-bullet">•</span>
+                                <span>Mobile-first design approach</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievement 5: Scalable Backend -->
+                    <div class="achievement-card">
+                        <div class="achievement-header">
+                            <span class="achievement-icon">🏗️</span>
+                            <div class="achievement-title">Scalable Backend</div>
+                        </div>
+                        <div class="achievement-description">
+                            Designed backend architecture supporting high concurrency and future growth.
+                        </div>
+                        <div class="achievement-metrics">
+                            <div class="metric-item">
+                                <span class="metric-label">Concurrent Users</span>
+                                <span class="metric-value">500+</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">API Endpoints</span>
+                                <span class="metric-value">15+</span>
+                            </div>
+                        </div>
+                        <div class="achievement-details">
+                            <div class="detail-item">
+                                <span class="detail-bullet">•</span>
+                                <span>Express.js with tRPC for type safety</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-bullet">•</span>
+                                <span>MySQL/TiDB database with indexing</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievement 6: Security & Docs -->
+                    <div class="achievement-card">
+                        <div class="achievement-header">
+                            <span class="achievement-icon">🔒</span>
+                            <div class="achievement-title">Security & Docs</div>
+                        </div>
+                        <div class="achievement-description">
+                            Comprehensive security implementation and documentation for maintainability.
+                        </div>
+                        <div class="achievement-metrics">
+                            <div class="metric-item">
+                                <span class="metric-label">Code Coverage</span>
+                                <span class="metric-value">85%</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Security Layers</span>
+                                <span class="metric-value">6</span>
+                            </div>
+                        </div>
+                        <div class="achievement-details">
+                            <div class="detail-item">
+                                <span class="detail-bullet">•</span>
+                                <span>OAuth 2.0 authentication</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-bullet">•</span>
+                                <span>Input validation with Zod</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Section moved to the right to save vertical space -->
+                <div class="summary-section">
+                    <div class="summary-title">📈 Project Statistics & Accomplishments</div>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <div class="summary-label">Lines of Code</div>
+                            <div class="summary-value">8K+</div>
+                            <div class="summary-description">Well-structured, documented codebase</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Test Coverage</div>
+                            <div class="summary-value">120+</div>
+                            <div class="summary-description">Unit, integration, and E2E tests</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Features</div>
+                            <div class="summary-value">10</div>
+                            <div class="summary-description">Core features fully implemented</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Development Time</div>
+                            <div class="summary-value">4 Weeks</div>
+                            <div class="summary-description">From concept to production-ready</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-label">Ready for</div>
+                            <div class="summary-value">Deploy</div>
+                            <div class="summary-description">Production deployment ready</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

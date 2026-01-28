@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Prediction Engine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: linear-gradient(135deg, #ffffff 0%, #faf5ff 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px;
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 40px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 24px;
+        }
+        .sections-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+        .section {
+            background: white;
+            padding: 16px;
+            border-top: 4px solid #8b5cf6;
+        }
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #6d28d9;
+            margin-bottom: 12px;
+        }
+        .section-content {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .item {
+            font-size: 13px;
+            color: #4b5563;
+            line-height: 1.5;
+        }
+        .item-label {
+            font-weight: 600;
+            color: #1f2937;
+        }
+        .item-value {
+            color: #8b5cf6;
+            font-weight: 700;
+        }
+        .feature-importance {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .importance-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .importance-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #374151;
+            min-width: 80px;
+        }
+        .importance-visual {
+            flex: 1;
+            height: 20px;
+            background: linear-gradient(90deg, #8b5cf6 0%, #c4b5fd 100%);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 6px;
+        }
+        .importance-percent {
+            font-size: 11px;
+            font-weight: 700;
+            color: white;
+        }
+        .metrics-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            margin-top: 24px;
+        }
+        .metric-box {
+            background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+            color: white;
+            padding: 16px;
+            text-align: center;
+        }
+        .metric-label {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 6px;
+        }
+        .metric-value {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .metric-description {
+            font-size: 11px;
+            opacity: 0.85;
+            line-height: 1.3;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">Python-Based Prediction Engine</div>
+            
+            <div class="sections-grid">
+                <!-- Section 1: Model Overview -->
+                <div class="section">
+                    <div class="section-title">🤖 Model Architecture</div>
+                    <div class="section-content">
+                        <div class="item">
+                            <span class="item-label">Framework:</span>
+                            <span class="item-value">scikit-learn</span>
+                        </div>
+                        <div class="item">
+                            <span class="item-label">Algorithm:</span>
+                            <span class="item-value">Random Forest</span>
+                        </div>
+                        <div class="item">
+                            <span class="item-label">Number of Trees:</span>
+                            <span class="item-value">100</span>
+                        </div>
+                        <div class="item">
+                            <span class="item-label">Max Depth:</span>
+                            <span class="item-value">20</span>
+                        </div>
+                        <div class="item">
+                            <span class="item-label">Training Samples:</span>
+                            <span class="item-value">1000</span>
+                        </div>
+                        <div class="item">
+                            <span class="item-label">Train/Test Split:</span>
+                            <span class="item-value">80/20</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section 2: Input Features -->
+                <div class="section">
+                    <div class="section-title">📊 Input Features</div>
+                    <div class="section-content">
+                        <div class="item">
+                            <span class="item-label">Historical AQI:</span>
+                        </div>
+                        <div class="item" style="padding-left: 12px;">
+                            • 1-hour lag<br/>
+                            • 6-hour lag<br/>
+                            • 24-hour lag
+                        </div>
+                        <div class="item" style="margin-top: 8px;">
+                            <span class="item-label">Weather Data:</span>
+                        </div>
+                        <div class="item" style="padding-left: 12px;">
+                            • Temperature<br/>
+                            • Humidity<br/>
+                            • Wind Speed<br/>
+                            • Pressure
+                        </div>
+                        <div class="item" style="margin-top: 8px;">
+                            <span class="item-label">Temporal:</span>
+                        </div>
+                        <div class="item" style="padding-left: 12px;">
+                            • Hour of day<br/>
+                            • Day of week<br/>
+                            • Month
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section 3: Feature Importance -->
+                <div class="section">
+                    <div class="section-title">⭐ Feature Importance</div>
+                    <div class="feature-importance">
+                        <div class="importance-bar">
+                            <div class="importance-label">AQI Lag</div>
+                            <div class="importance-visual" style="width: 100%;">
+                                <span class="importance-percent">68%</span>
+                            </div>
+                        </div>
+                        <div class="importance-bar">
+                            <div class="importance-label">Hour</div>
+                            <div class="importance-visual" style="width: 15%;">
+                                <span class="importance-percent">10%</span>
+                            </div>
+                        </div>
+                        <div class="importance-bar">
+                            <div class="importance-label">Temperature</div>
+                            <div class="importance-visual" style="width: 10%;">
+                                <span class="importance-percent">7%</span>
+                            </div>
+                        </div>
+                        <div class="importance-bar">
+                            <div class="importance-label">Humidity</div>
+                            <div class="importance-visual" style="width: 8%;">
+                                <span class="importance-percent">5%</span>
+                            </div>
+                        </div>
+                        <div class="importance-bar">
+                            <div class="importance-label">Others</div>
+                            <div class="importance-visual" style="width: 5%;">
+                                <span class="importance-percent">10%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="metrics-row">
+                <div class="metric-box">
+                    <div class="metric-label">Training RMSE</div>
+                    <div class="metric-value">8.44</div>
+                    <div class="metric-description">Mean error on training data</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-label">Testing RMSE</div>
+                    <div class="metric-value">17.48</div>
+                    <div class="metric-description">Mean error on test data</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-label">R² Score</div>
+                    <div class="metric-value">78.6%</div>
+                    <div class="metric-description">Variance explained by model</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

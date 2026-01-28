@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Architecture</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px; /* keep this as required */
+            background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px; /* do not change */
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 24px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 30px;
+        }
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 8px; /* reduced to save vertical space */
+        }
+        .arch-column {
+            background: white;
+            padding: 8px; /* reduced padding */
+        }
+        .arch-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #3b82f6;
+            margin-bottom: 6px; /* reduced */
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .arch-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px; /* reduced gap */
+        }
+        .arch-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px; /* reduced gap */
+            font-size: 14px;
+            color: #374151;
+            line-height: 1.5;
+        }
+        .arch-bullet {
+            color: #3b82f6;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .arch-content {
+            flex: 1;
+        }
+        .arch-label {
+            font-size: 12px;
+            color: #6b7280;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .arch-value {
+            font-size: 14px;
+            color: #1f2937;
+            font-weight: 600;
+        }
+        .endpoints-section {
+            background: rgba(59, 130, 246, 0.08);
+            padding: 8px; /* reduced padding */
+            border-left: 4px solid #3b82f6;
+            margin-bottom: 6px; /* reduced */
+        }
+        .endpoints-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px; /* reduced */
+        }
+        .endpoints-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px; /* reduced gap */
+        }
+        .endpoint-item {
+            background: white;
+            padding: 8px; /* reduced padding */
+            border-top: 3px solid #3b82f6;
+        }
+        .endpoint-method {
+            font-size: 12px;
+            font-weight: 700;
+            color: #3b82f6;
+            margin-bottom: 4px;
+        }
+        .endpoint-path {
+            font-size: 13px;
+            color: #1f2937;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 4px;
+        }
+        .endpoint-desc {
+            font-size: 12px;
+            color: #6b7280;
+        }
+        .features-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px; /* reduced gap */
+        }
+        .feature-box {
+            background: white;
+            padding: 6px; /* reduced padding */
+            border-top: 3px solid #10b981;
+        }
+        .feature-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 6px;
+        }
+        .feature-text {
+            font-size: 13px;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">Scalable Node.js API Architecture</div>
+            
+            <div class="architecture-grid">
+                <div class="arch-column">
+                    <div class="arch-title">🔌 API Framework</div>
+                    <div class="arch-list">
+                        <div class="arch-item">
+                            <span class="arch-bullet">•</span>
+                            <div class="arch-content">
+                                <div class="arch-label">Express 4</div>
+                                <div class="arch-value">HTTP server foundation</div>
+                            </div>
+                        </div>
+                        <div class="arch-item">
+                            <span class="arch-bullet">•</span>
+                            <div class="arch-content">
+                                <div class="arch-label">tRPC 11</div>
+                                <div class="arch-value">Type-safe RPC procedures</div>
+                            </div>
+                        </div>
+                        <div class="arch-item">
+                            <span class="arch-bullet">•</span>
+                            <div class="arch-content">
+                                <div class="arch-label">Zod Validation</div>
+                                <div class="arch-value">Input schema validation</div>
+                            </div>
+                        </div>
+                        <div class="arch-item">
+                            <span class="arch-bullet">•</span>
+                            <div class="arch-content">
+                                <div class="arch-label">Procedures</div>
+                                <div class="arch-value">Public & Protected routes</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="arch-column">
+                    <div class="arch-title">💾 Database Layer</div>
+                    <div class="arch-list">
+                        <div class="arch-item">
+                            <span class="arch-bullet">•</span>
+                            <div class="arch-content">
+                                <div class="arch-label">MySQL/TiDB</div>
+                                <div class="arch-value">Relational database</div>
+                            </div>
+                        </div>
+                        <div class="arch-item">
+                            <span class="arch-bullet">•</span>
+                            <div class="arch-content">
+                                <div class="arch-label">Drizzle ORM</div>
+                                <div class="arch-value">Type-safe queries</div>
+                            </div>
+                        </div>
+                        <div class="arch-item">
+                            <span class="arch-bullet">•</span>
+                            <div class="arch-content">
+                                <div class="arch-label">Indexing</div>
+                                <div class="arch-value">city, timestamp, user_id</div>
+                            </div>
+                        </div>
+                        <div class="arch-item">
+                            <span class="arch-bullet">•</span>
+                            <div class="arch-content">
+                                <div class="arch-label">Relationships</div>
+                                <div class="arch-value">Foreign keys, constraints</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="arch-column">
+                    <div class="arch-title">🔐 Authentication</div>
+                    <div class="arch-list">
+                        <div class="arch-item">
+                            <span class="arch-bullet">•</span>
+                            <div class="arch-content">
+                                <div class="arch-label">Manus OAuth</div>
+                                <div class="arch-value">Secure user authentication</div>
+                            </div>
+                        </div>
+                        <div class="arch-item">
+                            <span class="arch-bullet">•</span>
+                            <div class="arch-content">
+                                <div class="arch-label">JWT Sessions</div>
+                                <div class="arch-value">Secure token management</div>
+                            </div>
+                        </div>
+                        <div class="arch-item">
+                            <span class="arch-bullet">•</span>
+                            <div class="arch-content">
+                                <div class="arch-label">RBAC</div>
+                                <div class="arch-value">Role-based access control</div>
+                            </div>
+                        </div>
+                        <div class="arch-item">
+                            <span class="arch-bullet">•</span>
+                            <div class="arch-content">
+                                <div class="arch-label">Protected Routes</div>
+                                <div class="arch-value">Context-aware procedures</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="endpoints-section">
+                <div class="endpoints-title">📡 Core API Endpoints</div>
+                <div class="endpoints-grid">
+                    <div class="endpoint-item">
+                        <div class="endpoint-method">GET</div>
+                        <div class="endpoint-path">/api/aqi/current</div>
+                        <div class="endpoint-desc">Real-time AQI for selected city</div>
+                    </div>
+                    <div class="endpoint-item">
+                        <div class="endpoint-method">GET</div>
+                        <div class="endpoint-path">/api/aqi/predict</div>
+                        <div class="endpoint-desc">24-hour AQI forecast</div>
+                    </div>
+                    <div class="endpoint-item">
+                        <div class="endpoint-method">GET/POST</div>
+                        <div class="endpoint-path">/api/user/profile</div>
+                        <div class="endpoint-desc">User health information</div>
+                    </div>
+                    <div class="endpoint-item">
+                        <div class="endpoint-method">GET</div>
+                        <div class="endpoint-path">/api/alerts/history</div>
+                        <div class="endpoint-desc">User notification history</div>
+                    </div>
+                    <div class="endpoint-item">
+                        <div class="endpoint-method">GET/POST</div>
+                        <div class="endpoint-path">/api/reports</div>
+                        <div class="endpoint-desc">Community pollution reports</div>
+                    </div>
+                    <div class="endpoint-item">
+                        <div class="endpoint-method">GET</div>
+                        <div class="endpoint-path">/api/user/recommendations</div>
+                        <div class="endpoint-desc">Personalized health advice</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="features-section">
+                <div class="feature-box">
+                    <div class="feature-title">✓ Performance Optimization</div>
+                    <div class="feature-text">30-minute AQI caching, database query optimization, pagination for large datasets, gzip compression for responses.</div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-title">✓ Scalability & Reliability</div>
+                    <div class="feature-text">Stateless API design, connection pooling, error handling with fallbacks, monitoring and logging infrastructure.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

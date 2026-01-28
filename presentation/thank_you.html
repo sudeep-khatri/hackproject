@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px; /* keep as required */
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px; /* do not change */
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 18px;
+            text-align: center;
+        }
+        .main-title {
+            font-size: 64px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 16px; /* keep consistency */
+            letter-spacing: -1px;
+        }
+        .subtitle {
+            font-size: 18px;
+            color: #6b7280;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 12px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        /* Layout: place the main blocks into a two-column grid to reduce vertical stack */
+        .mid-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px; /* space between columns/rows */
+            align-items: start;
+            margin-bottom: 12px;
+        }
+        /* Sections (kept intact but with reduced inner padding) */
+        .section {
+            background: white;
+            padding: 10px; /* reduced padding to compact */
+            border-top: 4px solid #3b82f6;
+        }
+        .section.alt-top { border-top-color: #10b981; }
+        .section.alt-top-2 { border-top-color: #8b5cf6; }
+        .section .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            align-items: start;
+        }
+        .highlight-item {
+            background: rgba(59, 130, 246, 0.05);
+            padding: 8px;
+            border-top: 3px solid #3b82f6;
+            text-align: left;
+        }
+        .highlight-item:nth-child(2) { border-top-color: #8b5cf6; }
+        .highlight-item:nth-child(3) { border-top-color: #10b981; }
+        .highlight-item:nth-child(4) { border-top-color: #f59e0b; }
+        .highlight-icon { font-size: 28px; margin-bottom: 4px; }
+        .highlight-label { font-size: 12px; font-weight: 700; color: #1f2937; margin-bottom: 4px; }
+        .highlight-description { font-size: 11px; color: #6b7280; line-height: 1.3; }
+        /* Contact items compacted */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            align-items: start;
+        }
+        .contact-item { background: #fff; padding: 8px; border-top: 2px solid #3b82f6; text-align: left; }
+        .contact-item:nth-child(2) { border-top-color: #8b5cf6; }
+        .contact-item:nth-child(3) { border-top-color: #10b981; }
+        .contact-label { font-size: 12px; font-weight: 700; color: #1f2937; margin-bottom: 6px; }
+        .contact-description { font-size: 11px; color: #6b7280; line-height: 1.3; margin-bottom: 6px; }
+        .contact-action { font-size: 10px; color: #3b82f6; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        /* Contribution and final message compact */
+        .contribution-content { display: grid; grid-template-columns: 1fr; gap: 8px; }
+        .contribution-item { background: rgba(16, 185, 129, 0.05); padding: 8px; border-top: 2px solid #10b981; }
+        .contribution-item:nth-child(2) { background: rgba(59, 130, 246, 0.05); border-top-color: #3b82f6; }
+        .contribution-label { font-size: 12px; font-weight: 700; color: #1f2937; margin-bottom: 4px; }
+        .contribution-description { font-size: 11px; color: #6b7280; line-height: 1.3; }
+        .final-message { background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(59, 130, 246, 0.08) 100%); padding: 10px; border-top: 4px solid #10b981; text-align: left; }
+        .message-text { font-size: 14px; color: #1f2937; line-height: 1.4; font-weight: 600; margin-bottom: 8px; }
+        .message-emphasis { color: #10b981; font-weight: 700; }
+        .closing-signature { font-size: 12px; color: #6b7280; font-style: italic; margin-top: 8px; }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="main-title">Thank You 🙏</div>
+            <div class="subtitle">Thanks for exploring the Air Quality + Health Risk Predictor for Nepal — building healthier communities with data-driven insights.</div>
+
+            <div class="mid-grid">
+                <div class="section" aria-labelledby="highlights">
+                    <div class="section-title" id="highlights">What We've Built Together</div>
+                    <div class="highlights-grid">
+                        <div class="highlight-item">
+                            <div class="highlight-icon">📊</div>
+                            <div class="highlight-label">Real-Time Monitoring</div>
+                            <div class="highlight-description">Live AQI data with clear risk levels and alerts.</div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon">🤖</div>
+                            <div class="highlight-label">AI Predictions</div>
+                            <div class="highlight-description">24-hour AQI forecasts powered by ML.</div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon">❤️</div>
+                            <div class="highlight-label">Health Advice</div>
+                            <div class="highlight-description">Personalized guidance based on AQI.</div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon">🌍</div>
+                            <div class="highlight-label">Community</div>
+                            <div class="highlight-description">Crowdsourced reports for action.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section alt-top-2" aria-labelledby="contact">
+                    <div class="section-title" id="contact">Questions? Here's How to Connect</div>
+                    <div class="contact-grid">
+                        <div class="contact-item">
+                            <div class="contact-label">📖 Documentation</div>
+                            <div class="contact-description">Guides, API docs, and architecture notes.</div>
+                            <div class="contact-action">→ Read Docs</div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-label">💬 Feedback</div>
+                            <div class="contact-description">Report bugs or suggest features via GitHub.</div>
+                            <div class="contact-action">→ Get Support</div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-label">🚀 Live App</div>
+                            <div class="contact-description">Try the predictor with real-time data.</div>
+                            <div class="contact-action">→ Open App</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section alt-top" aria-labelledby="contribute">
+                    <div class="section-title" id="contribute">🤝 Open Source &amp; Community</div>
+                    <div class="contribution-content">
+                        <div class="contribution-item">
+                            <div class="contribution-label">We Welcome Contributions</div>
+                            <div class="contribution-description">Open-source project — see the contributing guide in the repo.</div>
+                        </div>
+                        <div class="contribution-item">
+                            <div class="contribution-label">Building Healthier Communities</div>
+                            <div class="contribution-description">Join us to improve tools for informed decisions.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="final-message" aria-labelledby="final">
+                    <div class="message-text" id="final">We believe <span class="message-emphasis">access to real-time air quality data and clear health guidance</span> should be available to everyone.</div>
+                    <div class="message-text">Whether you're a developer, researcher, or community member — there's a place for you.</div>
+                    <div class="closing-signature">— The Air Quality + Health Risk Predictor Team</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

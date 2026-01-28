@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile and Health Endpoints</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px;
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 40px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 24px;
+        }
+        .endpoints-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .endpoint-column {
+            background: white;
+            padding: 16px;
+            border-top: 4px solid #3b82f6;
+        }
+        .column-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #3b82f6;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .endpoints-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .endpoint-item {
+            background: rgba(59, 130, 246, 0.05);
+            padding: 10px;
+            border-left: 3px solid #3b82f6;
+        }
+        .endpoint-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .method-badge {
+            background: #3b82f6;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 2px;
+            font-size: 10px;
+            font-weight: 700;
+            min-width: 35px;
+            text-align: center;
+        }
+        .endpoint-path {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        .endpoint-description {
+            font-size: 12px;
+            color: #6b7280;
+            line-height: 1.4;
+            margin-bottom: 6px;
+        }
+        .endpoint-details {
+            font-size: 11px;
+            color: #4b5563;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 4px;
+        }
+        .detail-bullet {
+            color: #3b82f6;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .features-section {
+            background: rgba(59, 130, 246, 0.08);
+            padding: 16px;
+            border-left: 4px solid #3b82f6;
+            margin-bottom: 16px;
+        }
+        .features-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 12px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+        }
+        .feature-box {
+            background: white;
+            padding: 10px;
+            border-top: 2px solid #3b82f6;
+        }
+        .feature-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 6px;
+        }
+        .feature-text {
+            font-size: 11px;
+            color: #6b7280;
+            line-height: 1.4;
+        }
+        .security-note {
+            background: rgba(16, 185, 129, 0.08);
+            padding: 12px;
+            border-left: 3px solid #10b981;
+            font-size: 12px;
+            color: #4b5563;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">User Profile and Health Endpoints</div>
+            
+            <div class="endpoints-grid">
+                <!-- Profile Management Column -->
+                <div class="endpoint-column">
+                    <div class="column-title">👤 Profile Management</div>
+                    <div class="endpoints-list">
+                        <div class="endpoint-item">
+                            <div class="endpoint-header">
+                                <div class="method-badge">GET</div>
+                                <div class="endpoint-path">/profile</div>
+                            </div>
+                            <div class="endpoint-description">Retrieve current user profile information</div>
+                            <div class="endpoint-details">
+                                <div class="detail-item">
+                                    <span class="detail-bullet">•</span>
+                                    <span>Returns: name, email, age, health conditions</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-bullet">•</span>
+                                    <span>Auth: Required (protected)</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="endpoint-item">
+                            <div class="endpoint-header">
+                                <div class="method-badge">POST</div>
+                                <div class="endpoint-path">/profile</div>
+                            </div>
+                            <div class="endpoint-description">Update user profile and health information</div>
+                            <div class="endpoint-details">
+                                <div class="detail-item">
+                                    <span class="detail-bullet">•</span>
+                                    <span>Body: age, conditions[], preferences</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-bullet">•</span>
+                                    <span>Returns: Updated profile object</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Health Advice Column -->
+                <div class="endpoint-column">
+                    <div class="column-title">❤️ Health Advice</div>
+                    <div class="endpoints-list">
+                        <div class="endpoint-item">
+                            <div class="endpoint-header">
+                                <div class="method-badge">GET</div>
+                                <div class="endpoint-path">/health-advice</div>
+                            </div>
+                            <div class="endpoint-description">Get personalized health recommendations based on current AQI</div>
+                            <div class="endpoint-details">
+                                <div class="detail-item">
+                                    <span class="detail-bullet">•</span>
+                                    <span>Query: city (required), aqi (optional)</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-bullet">•</span>
+                                    <span>Returns: Risk level, activity recommendations</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-bullet">•</span>
+                                    <span>Personalized: Based on user profile</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recommendations Column -->
+                <div class="endpoint-column">
+                    <div class="column-title">💡 Recommendations</div>
+                    <div class="endpoints-list">
+                        <div class="endpoint-item">
+                            <div class="endpoint-header">
+                                <div class="method-badge">GET</div>
+                                <div class="endpoint-path">/recommendations</div>
+                            </div>
+                            <div class="endpoint-description">Get detailed personalized recommendations</div>
+                            <div class="endpoint-details">
+                                <div class="detail-item">
+                                    <span class="detail-bullet">•</span>
+                                    <span>Query: city, aqi_threshold</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-bullet">•</span>
+                                    <span>Returns: Activities, masks, air purifiers</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-bullet">•</span>
+                                    <span>Includes: Pollutant details, weather</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="features-section">
+                <div class="features-title">✨ Key Features & Capabilities</div>
+                <div class="features-grid">
+                    <div class="feature-box">
+                        <div class="feature-title">Personalization Engine</div>
+                        <div class="feature-text">Recommendations adapt to user age, health conditions, and risk tolerance for maximum relevance</div>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-title">Real-Time Adaptation</div>
+                        <div class="feature-text">Advice updates automatically as AQI changes throughout the day</div>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-title">Activity Guidance</div>
+                        <div class="feature-text">Specific recommendations for outdoor activities, exercise, and indoor alternatives</div>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-title">Health Condition Support</div>
+                        <div class="feature-text">Specialized guidance for asthma, allergies, heart conditions, and other respiratory issues</div>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-title">Protection Recommendations</div>
+                        <div class="feature-text">Mask types, air purifier specifications, and other protective measures based on AQI level</div>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-title">Data Privacy</div>
+                        <div class="feature-text">All health data encrypted and only used for personalization within the application</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="security-note">
+                🔒 Security: All endpoints require authentication. User health data is encrypted at rest and in transit. Compliance with data protection regulations. No data sharing with third parties without explicit consent.
+            </div>
+        </div>
+    </div>
+</body>
+</html>

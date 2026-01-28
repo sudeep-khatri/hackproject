@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-World Value Proposition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px; /* must not change */
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 30px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 28px;
+        }
+        /* Top: single-row 4-column benefits to save vertical space */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .benefit-section {
+            background: white;
+            padding: 14px;
+            border-top: 4px solid #3b82f6;
+        }
+        .benefit-section:nth-child(2) { border-top-color: #8b5cf6; }
+        .benefit-section:nth-child(3) { border-top-color: #10b981; }
+        .benefit-section:nth-child(4) { border-top-color: #f59e0b; }
+        .benefit-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .benefit-icon {
+            font-size: 24px;
+        }
+        .benefit-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        .benefit-subtitle {
+            font-size: 12px;
+            color: #6b7280;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .benefit-description {
+            font-size: 13px;
+            color: #374151;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+        .benefit-outcomes {
+            background: rgba(59, 130, 246, 0.05);
+            padding: 10px;
+            border-top: 2px solid #3b82f6;
+        }
+        .benefit-section:nth-child(2) .benefit-outcomes { background: rgba(139, 92, 246, 0.05); border-top-color: #8b5cf6; }
+        .benefit-section:nth-child(3) .benefit-outcomes { background: rgba(16, 185, 129, 0.05); border-top-color: #10b981; }
+        .benefit-section:nth-child(4) .benefit-outcomes { background: rgba(245, 158, 11, 0.05); border-top-color: #f59e0b; }
+        .outcomes-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .outcome-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .outcome-item {
+            font-size: 11px;
+            color: #6b7280;
+            display: flex;
+            gap: 6px;
+            line-height: 1.4;
+        }
+        .outcome-bullet {
+            color: #3b82f6;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .benefit-section:nth-child(2) .outcome-bullet { color: #8b5cf6; }
+        .benefit-section:nth-child(3) .outcome-bullet { color: #10b981; }
+        .benefit-section:nth-child(4) .outcome-bullet { color: #f59e0b; }
+        /* Bottom row: impact and value side-by-side to save height */
+        .bottom-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 12px;
+        }
+        .impact-summary {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%);
+            padding: 16px;
+            border-top: 4px solid #3b82f6;
+            margin-bottom: 0;
+        }
+        .impact-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 12px;
+        }
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        .impact-item {
+            background: white;
+            padding: 10px;
+            border-top: 2px solid #3b82f6;
+        }
+        .impact-metric { font-size: 14px; color: #6b7280; margin-bottom: 6px; }
+        .impact-value { font-size: 18px; font-weight: 800; color: #3b82f6; margin-bottom: 4px; }
+        .impact-description { font-size: 10px; color: #6b7280; line-height: 1.3; }
+        .value-creation {
+            background: white;
+            padding: 12px;
+            border-top: 4px solid #10b981;
+        }
+        .value-title { font-size: 16px; font-weight: 700; color: #1f2937; margin-bottom: 10px; }
+        .value-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        .value-item { background: rgba(16, 185, 129, 0.05); padding: 10px; border-top: 2px solid #10b981; }
+        .value-label { font-size: 12px; font-weight: 700; color: #1f2937; margin-bottom: 6px; }
+        .value-description { font-size: 11px; color: #6b7280; line-height: 1.4; }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">Real-World Value Proposition</div>
+
+            <!-- Benefits: single row of 4 to reduce vertical stacking -->
+            <div class="benefits-grid">
+                <div class="benefit-section">
+                    <div class="benefit-header">
+                        <span class="benefit-icon">🏃</span>
+                        <div>
+                            <div class="benefit-title">Citizens</div>
+                            <div class="benefit-subtitle">Informed Decision-Making</div>
+                        </div>
+                    </div>
+                    <div class="benefit-description">Empower citizens with real-time air quality data to make informed decisions about outdoor activities and daily routines.</div>
+                    <div class="benefit-outcomes">
+                        <div class="outcomes-label">Key Outcomes</div>
+                        <div class="outcome-list">
+                            <div class="outcome-item"><span class="outcome-bullet">•</span><span>Plan outdoor activities during safe windows</span></div>
+                            <div class="outcome-item"><span class="outcome-bullet">•</span><span>Access pollution hotspot maps</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="benefit-section">
+                    <div class="benefit-header">
+                        <span class="benefit-icon">❤️</span>
+                        <div>
+                            <div class="benefit-title">Sensitive Groups</div>
+                            <div class="benefit-subtitle">Personalized Health Guidance</div>
+                        </div>
+                    </div>
+                    <div class="benefit-description">Provide tailored health recommendations for children, elderly, and those with respiratory conditions based on AQI.</div>
+                    <div class="benefit-outcomes">
+                        <div class="outcomes-label">Key Outcomes</div>
+                        <div class="outcome-list">
+                            <div class="outcome-item"><span class="outcome-bullet">•</span><span>Personalized advice and alerts</span></div>
+                            <div class="outcome-item"><span class="outcome-bullet">•</span><span>Medication reminders</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="benefit-section">
+                    <div class="benefit-header">
+                        <span class="benefit-icon">🤝</span>
+                        <div>
+                            <div class="benefit-title">Community</div>
+                            <div class="benefit-subtitle">Collective Awareness</div>
+                        </div>
+                    </div>
+                    <div class="benefit-description">Enable community members to report pollution incidents and build a crowdsourced hotspot map.</div>
+                    <div class="benefit-outcomes">
+                        <div class="outcomes-label">Key Outcomes</div>
+                        <div class="outcome-list">
+                            <div class="outcome-item"><span class="outcome-bullet">•</span><span>Crowdsourced reporting</span></div>
+                            <div class="outcome-item"><span class="outcome-bullet">•</span><span>Identify local hotspots</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="benefit-section">
+                    <div class="benefit-header">
+                        <span class="benefit-icon">🌍</span>
+                        <div>
+                            <div class="benefit-title">Society</div>
+                            <div class="benefit-subtitle">Sustainable Behaviors</div>
+                        </div>
+                    </div>
+                    <div class="benefit-description">Promote environmental consciousness through educational content and carbon footprint tips.</div>
+                    <div class="benefit-outcomes">
+                        <div class="outcomes-label">Key Outcomes</div>
+                        <div class="outcome-list">
+                            <div class="outcome-item"><span class="outcome-bullet">•</span><span>Educational content</span></div>
+                            <div class="outcome-item"><span class="outcome-bullet">•</span><span>Support for policy advocacy</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom row: impact summary + value creation side-by-side -->
+            <div class="bottom-row">
+                <div class="impact-summary">
+                    <div class="impact-title">📊 Overall Impact & Value Creation</div>
+                    <div class="impact-grid">
+                        <div class="impact-item">
+                            <div class="impact-metric">Health Improvement</div>
+                            <div class="impact-value">40%</div>
+                            <div class="impact-description">Estimated reduction in air-quality-related health incidents.</div>
+                        </div>
+                        <div class="impact-item">
+                            <div class="impact-metric">User Engagement</div>
+                            <div class="impact-value">85%</div>
+                            <div class="impact-description">Daily active users checking AQI.</div>
+                        </div>
+                        <div class="impact-item">
+                            <div class="impact-metric">Community Reports</div>
+                            <div class="impact-value">500+</div>
+                            <div class="impact-description">Monthly pollution incident reports.</div>
+                        </div>
+                        <div class="impact-item">
+                            <div class="impact-metric">Lives Improved</div>
+                            <div class="impact-value">50K+</div>
+                            <div class="impact-description">Estimated citizens benefiting from guidance.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="value-creation">
+                    <div class="value-title">💡 Unique Value Propositions</div>
+                    <div class="value-grid">
+                        <div class="value-item">
+                            <div class="value-label">Real-Time Intelligence</div>
+                            <div class="value-description">Live AQI data with 24-hour predictions powered by ML, enabling proactive decisions.</div>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-label">Personalization Engine</div>
+                            <div class="value-description">Tailored health advice based on individual profiles and conditions.</div>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-label">Community Empowerment</div>
+                            <div class="value-description">Crowdsourced pollution data enabling local action.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

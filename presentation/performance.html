@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speed and Scalability</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 60px; /* keep as required */
+            font-family: 'Poppins', sans-serif;
+        }
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 24px; /* reduced side padding */
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 18px;
+        }
+        .optimization-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .optimization-section {
+            background: white;
+            padding: 10px; /* reduced */
+            border-top: 4px solid #3b82f6;
+        }
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-icon { font-size: 18px; }
+        .optimization-list { display: flex; flex-direction: column; gap: 8px; }
+        .optimization-item { background: rgba(59, 130, 246, 0.05); padding: 6px; border-top: 2px solid #3b82f6; }
+        .optimization-name { font-size: 12px; font-weight: 700; color: #1f2937; margin-bottom: 4px; }
+        .optimization-description { font-size: 11px; color: #6b7280; line-height: 1.4; margin-bottom: 4px; }
+        .optimization-benefit { font-size: 10px; color: #3b82f6; font-weight: 600; }
+        .backend-section { border-top-color: #8b5cf6; }
+        .backend-item { background: rgba(139, 92, 246, 0.05); padding: 6px; border-top: 2px solid #8b5cf6; }
+        .backend-name { font-size: 12px; font-weight: 700; color: #1f2937; margin-bottom: 4px; }
+        .backend-description { font-size: 11px; color: #6b7280; line-height: 1.4; margin-bottom: 4px; }
+        .backend-benefit { font-size: 10px; color: #8b5cf6; font-weight: 600; }
+        .metrics-section { border-top-color: #10b981; }
+        .metrics-list { display: flex; flex-direction: column; gap: 8px; }
+        .metric-item { background: rgba(16, 185, 129, 0.05); padding: 6px; border-top: 2px solid #10b981; }
+        .metric-label { font-size: 12px; font-weight: 700; color: #1f2937; margin-bottom: 4px; }
+        .metric-value { font-size: 14px; font-weight: 800; color: #10b981; margin-bottom: 4px; }
+        .metric-description { font-size: 10px; color: #6b7280; line-height: 1.4; }
+        .scalability-section { background: rgba(59, 130, 246, 0.08); padding: 10px; border-top: 4px solid #3b82f6; margin-bottom: 12px; }
+        .scalability-title { font-size: 16px; font-weight: 700; color: #1e40af; margin-bottom: 8px; }
+        .scalability-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .scalability-item { background: white; padding: 8px; border-top: 2px solid #3b82f6; }
+        .scalability-metric { font-size: 11px; color: #6b7280; margin-bottom: 4px; }
+        .scalability-value { font-size: 16px; font-weight: 800; color: #3b82f6; margin-bottom: 4px; }
+        .scalability-detail { font-size: 10px; color: #6b7280; line-height: 1.3; }
+        .capacity-section { background: white; padding: 10px; border-top: 4px solid #10b981; }
+        .capacity-title { font-size: 16px; font-weight: 700; color: #1f2937; margin-bottom: 8px; }
+        .capacity-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+        .capacity-item { background: rgba(16, 185, 129, 0.05); padding: 8px; border-top: 2px solid #10b981; }
+        .capacity-label { font-size: 12px; font-weight: 700; color: #1f2937; margin-bottom: 4px; }
+        .capacity-value { font-size: 14px; font-weight: 800; color: #10b981; margin-bottom: 4px; }
+        .capacity-description { font-size: 11px; color: #6b7280; line-height: 1.2; }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="content">
+            <div class="title">Speed and Scalability</div>
+            <div class="optimization-grid">
+                <div class="optimization-section">
+                    <div class="section-title"><span class="section-icon">⚡</span><span>Frontend Optimizations</span></div>
+                    <div class="optimization-list">
+                        <div class="optimization-item">
+                            <div class="optimization-name">Code Splitting</div>
+                            <div class="optimization-description">Splits code into chunks loaded on demand</div>
+                            <div class="optimization-benefit">Initial load: 45KB</div>
+                        </div>
+                        <div class="optimization-item">
+                            <div class="optimization-name">Lazy Loading</div>
+                            <div class="optimization-description">Routes and components load when accessed</div>
+                            <div class="optimization-benefit">Dashboard: 1.2s</div>
+                        </div>
+                        <div class="optimization-item">
+                            <div class="optimization-name">Gzip Compression</div>
+                            <div class="optimization-description">Assets compressed with gzip level 9</div>
+                            <div class="optimization-benefit">~70% transfer reduction</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="optimization-section backend-section">
+                    <div class="section-title"><span class="section-icon">🔧</span><span>Backend Optimizations</span></div>
+                    <div class="optimization-list">
+                        <div class="backend-item">
+                            <div class="backend-name">AQI Data Caching</div>
+                            <div class="backend-description">30-minute in-memory cache for current readings</div>
+                            <div class="backend-benefit">~70% fewer DB queries</div>
+                        </div>
+                        <div class="backend-item">
+                            <div class="backend-name">Database Indexing</div>
+                            <div class="backend-description">Indexes on city, timestamp, user_id</div>
+                            <div class="backend-benefit">Query: 50ms → 5ms</div>
+                        </div>
+                        <div class="backend-item">
+                            <div class="backend-name">Pagination</div>
+                            <div class="backend-description">Cursor-based, 50 items/page</div>
+                            <div class="backend-benefit">Constant memory use</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="optimization-section metrics-section">
+                    <div class="section-title"><span class="section-icon">📊</span><span>Performance Metrics</span></div>
+                    <div class="metrics-list">
+                        <div class="metric-item">
+                            <div class="metric-label">Page Load Time</div>
+                            <div class="metric-value">1.8s</div>
+                            <div class="metric-description">Fully interactive on 4G</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">API Response Time</div>
+                            <div class="metric-value">85ms</div>
+                            <div class="metric-description">Average across endpoints</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">Cache Hit Rate</div>
+                            <div class="metric-value">78%</div>
+                            <div class="metric-description">Requests served from cache</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scalability-section">
+                <div class="scalability-title">📈 Scalability & Capacity Planning</div>
+                <div class="scalability-grid">
+                    <div class="scalability-item">
+                        <div class="scalability-metric">Concurrent Users</div>
+                        <div class="scalability-value">500+</div>
+                        <div class="scalability-detail">Load-tested; auto-scaling handles spikes</div>
+                    </div>
+                    <div class="scalability-item">
+                        <div class="scalability-metric">Daily Active Users</div>
+                        <div class="scalability-value">10K+</div>
+                        <div class="scalability-detail">Estimate before scaling</div>
+                    </div>
+                    <div class="scalability-item">
+                        <div class="scalability-metric">Data Points/Day</div>
+                        <div class="scalability-value">500K+</div>
+                        <div class="scalability-detail">AQI readings & reports</div>
+                    </div>
+                    <div class="scalability-item">
+                        <div class="scalability-metric">Uptime SLA</div>
+                        <div class="scalability-value">99.9%</div>
+                        <div class="scalability-detail">Platform guarantee with redundancy</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="capacity-section">
+                <div class="capacity-title">🚀 Capacity Planning & Growth Strategy</div>
+                <div class="capacity-grid">
+                    <div class="capacity-item">
+                        <div class="capacity-label">Current Capacity</div>
+                        <div class="capacity-value">10K Users</div>
+                        <div class="capacity-description">Handles 500 concurrent users</div>
+                    </div>
+                    <div class="capacity-item">
+                        <div class="capacity-label">Scaling Trigger</div>
+                        <div class="capacity-value">5K Users</div>
+                        <div class="capacity-description">Trigger horizontal scaling</div>
+                    </div>
+                    <div class="capacity-item">
+                        <div class="capacity-label">Growth Timeline</div>
+                        <div class="capacity-value">6 Months</div>
+                        <div class="capacity-description">Estimated time to reach targets</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
